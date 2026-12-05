@@ -14,3 +14,8 @@
 - 03:40 shader-loop r2 scores {"water": 7, "sky": 8, "paper": 6, "lighting": 6, "outlines": 8, "postfx": 5, "perf": 7, "benchmark": 6} low=['water', 'paper', 'lighting', 'postfx', 'perf', 'benchmark'] repeat=[] -> BUILD r3: F1:water-line-weight, F2:hash-without-sine, F3:kento-zure-visible, F4:land-time-of-day-ramp
 - 03:40 shader-loop r3 builder start (Devin swe-2-1-max)
 - 03:40 shader-loop r3 builder attempt 1 rc=0; retry once
+- 05:01 shader-loop r3 builder attempt 2 rc=0; retry once
+- 05:02 shader-loop r3 builder done; check.sh PASS
+- 05:02 shader-loop r3 published: 7a51629 008 shader loop r3: lighting perf postfx water fixes from Opus review r2
+- 05:03 shader-loop r3 shots: {"desktop": [84, 28.01], "mobile": [64, 8.31]} errors=0 night=['night', 'night']
+- 05:03 shader-loop r3 pack ready (REVIEW) 1427 KB
