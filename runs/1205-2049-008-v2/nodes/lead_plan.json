@@ -1,0 +1,26 @@
+{
+ "status": "done",
+ "end": "2026-12-05 20:49:43",
+ "sec": 0.0,
+ "input": {
+  "memory": "/workspace/ai-games-lab-build/team/memory.md",
+  "task": "/workspace/ai-games-lab-build/team/tasks/008-v2.md"
+ },
+ "output": {
+  "gaps_chosen": [
+   "de-ai-slop-look-review: palette discipline — ochre boat block pulls the eye (Opus r0 fix 6)",
+   "art-style-research-to-threejs: dusk beni band reads as a CG sunset (Opus r0 fix 7)",
+   "art-style-research-to-threejs: ripple ring reads as a UI target marker (Opus r0 fix 10)"
+  ],
+  "builder_prompt": "/workspace/ai-games-lab-build/team/runs/1205-2049-008-v2/builder-prompt.md",
+  "open_gaps_total": 40
+ },
+ "history": [
+  {
+   "status": "done",
+   "at": "2026-12-05 20:49:43",
+   "round": 0,
+   "sec": 0.0
+  }
+ ]
+}

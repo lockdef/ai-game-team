@@ -1,0 +1,20 @@
+{
+ "devin_model": "swe-2-1-high",
+ "builder_timeout_s": 5400,
+ "max_rounds": 2,
+ "cache_video": false,
+ "mac_machine_id": "652b32fb-b5fd-46d5-8857-e388bd088b7e",
+ "claude_bin": "$HOME/.n/bin/claude",
+ "styles": {
+  "008-aizuri-angler": "aizuri-e (indigo woodblock print, Hiroshige-era bero-ai)"
+ },
+ "look_notes": {
+  "008-aizuri-angler": [
+   "knowledge/visual/aizuri-e-woodblock-print.md",
+   "knowledge/visual/de-ai-typography-and-copy.md"
+  ]
+ },
+ "mixdown": {
+  "008-aizuri-angler": "/workspace/ai-games-lab-build/008-mixdown.py"
+ }
+}

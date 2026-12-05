@@ -1,0 +1,19 @@
+{
+ "status": "done",
+ "end": "2026-12-05 20:21:40",
+ "sec": 4.2,
+ "output": {
+  "applied": [
+   "bgm:loudnorm loudnorm -18.15 -> -16.33 peak -2.31",
+   "reel:crossfade crossfade 4.65 -> 4.59"
+  ]
+ },
+ "history": [
+  {
+   "status": "done",
+   "at": "2026-12-05 20:21:40",
+   "round": 1,
+   "sec": 4.2
+  }
+ ]
+}

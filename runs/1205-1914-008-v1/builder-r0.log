@@ -1,0 +1,14 @@
+Done in `/workspace/ai-games-lab/games/008-aizuri-angler/`
+
+- Recorder seam fix: `__rec.step()` now returns `seam` and `staleFx`; visible ripples/flecks are cleared before the first filmed frame after skipped frames. Seed 16 probe found seam frames with `staleFx` up to 2 and 0 ripples afterward. [main.js](file:///workspace/ai-games-lab/games/008-aizuri-angler/main.js)
+- Added R17 audio decode verification; final evidence decoded 13/13 sounds with durations recorded. [harness.mjs](file:///workspace/ai-games-lab/games/008-aizuri-angler/qa/harness.mjs)
+- Added R17 to the brief. [brief.md](file:///workspace/ai-games-lab/games/008-aizuri-angler/qa/brief.md)
+- Added the 3 one-word iPhone human-check questions. [human-check.md](file:///workspace/ai-games-lab/games/008-aizuri-angler/qa/human-check.md)
+- Updated handoff/evidence. [handoff.md](file:///workspace/ai-games-lab/games/008-aizuri-angler/qa/handoff.md)
+
+Checks: `./check.sh` passed 3/3, each printing `ALL CHECKS PASSED`.
+
+Latest verdicts: **15 built, 0 missing, 0 broken, 2 未確認**  
+Performance: **92 draw calls / 48,880 triangles** over 120 play frames; 0 console errors; layout and pixel checks clean at both target sizes.
+SESSION-REMOVED thread-mint
+EXIT 0

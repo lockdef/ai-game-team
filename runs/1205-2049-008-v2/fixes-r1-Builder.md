@@ -1,0 +1,1 @@
+- A2: apply Art Director fixes 1-3 exactly as written in /workspace/ai-games-lab-build/team/runs/1205-2049-008-v2/look-review-r0.md (1. desktop-title / mobile-title | 2. desktop-fight | 3. Title buttons and touch pad)

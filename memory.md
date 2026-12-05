@@ -1,0 +1,11 @@
+# Team memory (Lead reads before every run; keep ≤30 lines)
+- Owner: lockdef. Reply in natural Japanese. Delivery each morning: URL+screenshot, play video, per-agent scores, skill changelog.
+- Repo lockdef/ai-games-lab is PRIVATE; serve only via tailnet https://grok-box-1.tail738ba2.ts.net/ . Pushing to it is approved.
+- Devin: swe-2-1-high free until Dec 8 PT; never paid. After that: ask the owner.
+- Opus on Mac (claude -p --model opus --effort max) approved; leads look. Work only in ~/ai-games-lab-work. Mac shell calls need approval: batch.
+- Audio: Audio Studio MCP for all SE+BGM. No lumina-sfx. Credit "Powered by Stability AI".
+- Look: no generic fonts, no rainbow/neon gradient or glow, JP copy like real Japanese games.
+- Milfy VN3 data: never commit; runtime from /private-assets/ only; credit ©有坂みと.
+- Don't use PC-5070Ti or open games on owner machines unasked.
+- Recent owner fix asks: SE sounded AI-slop (007 v5); drift too hard (007 v5); fonts/copy/rainbow (007 v2).
+- Open gaps: SE chosen by waveform not ear; ripple left at video cuts; v5 drift not played by a person.

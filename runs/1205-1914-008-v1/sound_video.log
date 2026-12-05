@@ -1,0 +1,92 @@
+$ uv run -q --no-project --with numpy --with soundfile --with pyloudnorm --with scipy python /workspace/ai-games-lab-build/team/tools/sound_qa.py /workspace/ai-games-lab/games/008-aizuri-angler/sound /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/sound-qa-r0.json bgm sea wind reel drag atari awase catch catch_big nibble snap splash ui -16
+{"atari": {"kind": "oneshot", "dur": 0.9, "hits": 1, "peak_db": -0.9}, "awase": {"kind": "oneshot", "dur": 0.48, "hits": 1, "peak_db": -0.6}, "catch": {"kind": "oneshot", "dur": 2.4, "hits": 2, "peak_db": -1.3}, "catch_big": {"kind": "oneshot", "dur": 5.4, "hits": 1, "peak_db": -1.2}, "nibble": {"kind": "oneshot", "dur": 0.6, "hits": 2, "peak_db": -2.9}, "snap": {"kind": "oneshot", "dur": 0.48, "hits": 1, "peak_db": -1.5}, "splash": {"kind": "oneshot", "dur": 0.6, "hits": 1, "peak_db": -1.0}, "ui": {"kind": "oneshot", "dur": 0.2, "hits": 1, "peak_db": -2.1}, "bgm": {"kind": "loop", "dur": 53.18, "max_gap_ms": 0, "seam_jump": 0.0062, "seam_ratio": 2.5, "lufs": -18.15, "target": -16.0}, "sea": {"kind": "loop", "dur": 12.6, "max_gap_ms": 0, "seam_jump": 0.0083, "seam_ratio": 1.7}, "wind": {"kind": "loop", "dur": 10.0, "max_gap_ms": 0, "seam_jump": 0.0092, "seam_ratio": 1.7}, "reel": {"kind": "loop", "dur": 4.65, "max_gap_ms": 80, "seam_jump": 0.0088, "seam_ratio": 26.3}, "drag": {"kind": "loop", "dur": 4.65, "max_gap_ms": 0, "seam_jump": 0.01, "seam_ratio": 1.7}}
+
+[rc=0 3s]
+$ node /workspace/ai-games-lab-build/team/tools/record.mjs /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/video-r0/frames /workspace/ai-games-lab games/008-aizuri-angler/index.html record=30&seed=16&bot=1 99999 3 5 0 999999 0
+begin {"frames":5401,"filmed":65.46666666666667}
+300 10.0s fight 103ms/frame
+600 20.0s fight 104ms/frame
+900 30.0s fight 102ms/frame
+1200 40.0s fight 102ms/frame
+1500 50.0s caught 101ms/frame
+1800 60.0s caught 100ms/frame
+2100 70.0s result 100ms/frame
+seams 13 stale 0
+done 2204 frames 219s
+
+[rc=0 221s]
+$ uv run -q --no-project --with numpy --with soundfile --with pyloudnorm --with scipy python /workspace/ai-games-lab-build/008-mixdown.py /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/video-r0/frames/audio-log.json /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/video-r0/mix.wav
+mix 73.47 s, was -21.9 LUFS -> -16, peak 0.95
+
+[rc=0 2s]
+$ ffmpeg -y -loglevel error -framerate 30 -i /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/video-r0/frames/f%05d.jpg -i /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/video-r0/mix.wav -vf scale=in_range=full:out_range=tv,format=yuv420p -c:v libx264 -preset medium -crf 20 -maxrate 3000k -bufsize 6000k -g 60 -c:a aac -b:a 160k -ar 44100 -shortest -movflags +faststart /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/video-r0/play.mp4
+
+[rc=0 8s]
+$ uv run -q --no-project --with numpy --with soundfile --with pyloudnorm --with scipy python /workspace/ai-games-lab-build/team/tools/audio_fix.py loudnorm /workspace/ai-games-lab/games/008-aizuri-angler/sound/bgm.ogg /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/bgm.tmp.wav -16
+loudnorm -18.15 -> -16.33 peak -2.31
+
+[rc=0 2s]
+$ ffmpeg -y -loglevel error -i /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/bgm.tmp.wav -c:a libvorbis -q:a 6 /workspace/ai-games-lab/games/008-aizuri-angler/sound/bgm.ogg
+
+[rc=0 1s]
+$ ffmpeg -y -loglevel error -i /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/bgm.tmp.wav -c:a aac -b:a 192k /workspace/ai-games-lab/games/008-aizuri-angler/sound/bgm.m4a
+
+[rc=0 1s]
+$ uv run -q --no-project --with numpy --with soundfile --with pyloudnorm --with scipy python /workspace/ai-games-lab-build/team/tools/audio_fix.py crossfade /workspace/ai-games-lab/games/008-aizuri-angler/sound/reel.ogg /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/reel.tmp.wav -16
+crossfade 4.65 -> 4.59
+
+[rc=0 1s]
+$ ffmpeg -y -loglevel error -i /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/reel.tmp.wav -c:a libvorbis -q:a 6 /workspace/ai-games-lab/games/008-aizuri-angler/sound/reel.ogg
+
+[rc=0 0s]
+$ ffmpeg -y -loglevel error -i /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/reel.tmp.wav -c:a aac -b:a 192k /workspace/ai-games-lab/games/008-aizuri-angler/sound/reel.m4a
+
+[rc=0 0s]
+$ uv run -q --no-project --with numpy --with soundfile --with pyloudnorm --with scipy python /workspace/ai-games-lab-build/team/tools/sound_qa.py /workspace/ai-games-lab/games/008-aizuri-angler/sound /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/sound-qa-r1.json bgm sea wind reel drag atari awase catch catch_big nibble snap splash ui -16
+{"atari": {"kind": "oneshot", "dur": 0.9, "hits": 1, "peak_db": -0.9}, "awase": {"kind": "oneshot", "dur": 0.48, "hits": 1, "peak_db": -0.6}, "catch": {"kind": "oneshot", "dur": 2.4, "hits": 2, "peak_db": -1.3}, "catch_big": {"kind": "oneshot", "dur": 5.4, "hits": 1, "peak_db": -1.2}, "nibble": {"kind": "oneshot", "dur": 0.6, "hits": 2, "peak_db": -2.9}, "snap": {"kind": "oneshot", "dur": 0.48, "hits": 1, "peak_db": -1.5}, "splash": {"kind": "oneshot", "dur": 0.6, "hits": 1, "peak_db": -1.0}, "ui": {"kind": "oneshot", "dur": 0.2, "hits": 1, "peak_db": -2.1}, "bgm": {"kind": "loop", "dur": 53.18, "max_gap_ms": 0, "seam_jump": 0.0083, "seam_ratio": 2.7, "lufs": -16.29, "target": -16.0}, "sea": {"kind": "loop", "dur": 12.6, "max_gap_ms": 0, "seam_jump": 0.0083, "seam_ratio": 1.7}, "wind": {"kind": "loop", "dur": 10.0, "max_gap_ms": 0, "seam_jump": 0.0092, "seam_ratio": 1.7}, "reel": {"kind": "loop", "dur": 4.59, "max_gap_ms": 80, "seam_jump": 0.001, "seam_ratio": 2.9}, "drag": {"kind": "loop", "dur": 4.65, "max_gap_ms": 0, "seam_jump": 0.01, "seam_ratio": 1.7}}
+
+[rc=0 2s]
+$ uv run -q --no-project --with numpy --with soundfile --with pyloudnorm --with scipy python /workspace/ai-games-lab-build/team/tools/audio_fix.py loudnorm /workspace/ai-games-lab/games/008-aizuri-angler/sound/bgm.ogg /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/bgm.tmp.wav -16
+loudnorm -18.15 -> -16.33 peak -2.31
+
+[rc=0 2s]
+$ ffmpeg -y -loglevel error -i /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/bgm.tmp.wav -c:a libvorbis -q:a 6 /workspace/ai-games-lab/games/008-aizuri-angler/sound/bgm.ogg
+
+[rc=0 1s]
+$ ffmpeg -y -loglevel error -i /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/bgm.tmp.wav -c:a aac -b:a 192k /workspace/ai-games-lab/games/008-aizuri-angler/sound/bgm.m4a
+
+[rc=0 1s]
+$ uv run -q --no-project --with numpy --with soundfile --with pyloudnorm --with scipy python /workspace/ai-games-lab-build/team/tools/audio_fix.py crossfade /workspace/ai-games-lab/games/008-aizuri-angler/sound/reel.ogg /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/reel.tmp.wav -16
+crossfade 4.65 -> 4.59
+
+[rc=0 1s]
+$ ffmpeg -y -loglevel error -i /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/reel.tmp.wav -c:a libvorbis -q:a 6 /workspace/ai-games-lab/games/008-aizuri-angler/sound/reel.ogg
+
+[rc=0 0s]
+$ ffmpeg -y -loglevel error -i /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/reel.tmp.wav -c:a aac -b:a 192k /workspace/ai-games-lab/games/008-aizuri-angler/sound/reel.m4a
+
+[rc=0 0s]
+$ uv run -q --no-project --with numpy --with soundfile --with pyloudnorm --with scipy python /workspace/ai-games-lab-build/team/tools/sound_qa.py /workspace/ai-games-lab/games/008-aizuri-angler/sound /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/sound-qa-r1.json bgm sea wind reel drag atari awase catch catch_big nibble snap splash ui -16
+{"atari": {"kind": "oneshot", "dur": 0.9, "hits": 1, "peak_db": -0.9}, "awase": {"kind": "oneshot", "dur": 0.48, "hits": 1, "peak_db": -0.6}, "catch": {"kind": "oneshot", "dur": 2.4, "hits": 2, "peak_db": -1.3}, "catch_big": {"kind": "oneshot", "dur": 5.4, "hits": 1, "peak_db": -1.2}, "nibble": {"kind": "oneshot", "dur": 0.6, "hits": 2, "peak_db": -2.9}, "snap": {"kind": "oneshot", "dur": 0.48, "hits": 1, "peak_db": -1.5}, "splash": {"kind": "oneshot", "dur": 0.6, "hits": 1, "peak_db": -1.0}, "ui": {"kind": "oneshot", "dur": 0.2, "hits": 1, "peak_db": -2.1}, "bgm": {"kind": "loop", "dur": 53.18, "max_gap_ms": 0, "seam_jump": 0.0083, "seam_ratio": 2.7, "seam_ratio_p99": 0.21, "lufs": -16.29, "target": -16.0}, "sea": {"kind": "loop", "dur": 12.6, "max_gap_ms": 0, "seam_jump": 0.0083, "seam_ratio": 1.7, "seam_ratio_p99": 0.16}, "wind": {"kind": "loop", "dur": 10.0, "max_gap_ms": 0, "seam_jump": 0.0092, "seam_ratio": 1.7, "seam_ratio_p99": 0.4}, "reel": {"kind": "loop", "dur": 4.59, "max_gap_ms": 80, "seam_jump": 0.001, "seam_ratio": 2.9, "seam_ratio_p99": 0.01}, "drag": {"kind": "loop", "dur": 4.65, "max_gap_ms": 0, "seam_jump": 0.01, "seam_ratio": 1.7, "seam_ratio_p99": 0.06}}
+
+[rc=0 6s]
+$ node /workspace/ai-games-lab-build/team/tools/record.mjs /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/video-r1/frames /workspace/ai-games-lab games/008-aizuri-angler/index.html record=30&seed=16&bot=1 99999 3 5 0 999999 0
+begin {"frames":5401,"filmed":65.46666666666667}
+300 10.0s fight 101ms/frame
+600 20.0s fight 97ms/frame
+900 30.0s fight 94ms/frame
+1200 40.0s fight 93ms/frame
+1500 50.0s caught 92ms/frame
+1800 60.0s caught 93ms/frame
+2100 70.0s result 92ms/frame
+seams 13 stale 0
+done 2204 frames 204s
+
+[rc=0 205s]
+$ uv run -q --no-project --with numpy --with soundfile --with pyloudnorm --with scipy python /workspace/ai-games-lab-build/008-mixdown.py /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/video-r1/frames/audio-log.json /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/video-r1/mix.wav
+mix 73.47 s, was -21.5 LUFS -> -16, peak 0.95
+
+[rc=0 3s]
+$ ffmpeg -y -loglevel error -framerate 30 -i /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/video-r1/frames/f%05d.jpg -i /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/video-r1/mix.wav -vf scale=in_range=full:out_range=tv,format=yuv420p -c:v libx264 -preset medium -crf 20 -maxrate 3000k -bufsize 6000k -g 60 -c:a aac -b:a 160k -ar 44100 -shortest -movflags +faststart /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/video-r1/play.mp4
+
+[rc=0 8s]

@@ -1,0 +1,42 @@
+{
+ "status": "done",
+ "end": "2026-12-05 21:24:41",
+ "sec": 240.3,
+ "input": {
+  "game_hash": "03e0d8b7126729fa"
+ },
+ "output": {
+  "sound_qa": "/workspace/ai-games-lab-build/team/runs/1205-2049-008-v2/sound-qa-r0.json",
+  "video_cache": "miss 03e0d8b7126729fa",
+  "video": "/workspace/ai-games-lab-build/team/runs/1205-2049-008-v2/video-r0/play.mp4",
+  "seams": "/workspace/ai-games-lab-build/team/runs/1205-2049-008-v2/video-r0/seams.json",
+  "ffprobe": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "codec_type": "video",
+     "r_frame_rate": "30/1",
+     "side_data_list": [
+      {}
+     ]
+    },
+    {
+     "codec_type": "audio",
+     "r_frame_rate": "0/0"
+    }
+   ],
+   "format": {
+    "duration": "73.466667"
+   }
+  }
+ },
+ "history": [
+  {
+   "status": "done",
+   "at": "2026-12-05 21:24:41",
+   "round": 0,
+   "sec": 240.3
+  }
+ ]
+}
