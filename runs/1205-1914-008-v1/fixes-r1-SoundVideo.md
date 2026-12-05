@@ -1,0 +1,1 @@
+- S2: sound/bgm.ogg: loudnorm to -16.0 LUFS; sound/reel.ogg: crossfade the loop seam

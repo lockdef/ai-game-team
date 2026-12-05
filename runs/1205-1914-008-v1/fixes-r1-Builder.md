@@ -1,0 +1,4 @@
+- B3: playtest.mjs + game-core.js: add a "novice" bot (reacts 0.45 s late, hooks the first strong bite, no rod angle) to the report; if it averages <1 fish, widen the hook window until it does, keeping competent avg <= +15%
+- A4: raise the smallest text to >= 12 px at 390x844
+- A2: apply Art Director fixes 1-3 exactly as written in /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/look-review-r0.md (1. desktop-title, mobile-title → The 湾内夕景 subtitle box sits on top of  | 2. mobile-title (and mobile-result) → Portrait just slices the desktop | 3. desktop-title, desktop-fight, desktop-result → Copy fixes:)
+- S5: index.html title screen: add a small credit line "Powered by Stability AI" in the existing credit style

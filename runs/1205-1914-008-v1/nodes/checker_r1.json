@@ -1,0 +1,29 @@
+{
+ "status": "done",
+ "end": "2026-12-05 20:49:18",
+ "sec": 0.0,
+ "output": {
+  "file": "/workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/checker-r1.json",
+  "verdict": "ESCALATE"
+ },
+ "score": {
+  "Builder": "6/6",
+  "ArtDirector": "3/3",
+  "SoundVideo": "4/5",
+  "Lead": "4/4"
+ },
+ "history": [
+  {
+   "status": "done",
+   "at": "2026-12-05 20:49:10",
+   "round": 1,
+   "sec": 0.1
+  },
+  {
+   "status": "done",
+   "at": "2026-12-05 20:49:18",
+   "round": 1,
+   "sec": 0.0
+  }
+ ]
+}

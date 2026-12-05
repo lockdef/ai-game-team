@@ -1,0 +1,455 @@
+{
+ "rid": "1205-1914-008-v1",
+ "version": "v1",
+ "task": {
+  "game": "008-aizuri-angler",
+  "kind": "improve",
+  "bgm_lufs": "-16",
+  "loops": "bgm sea wind reel drag",
+  "oneshots": "atari awase catch catch_big nibble snap splash ui",
+  "record_query": "record=30&seed=16&bot=1",
+  "gaps": [
+   "deterministic-gameplay-video: ripple rings and particles linger at highlight-cut seams",
+   "evidence-qa-harness: audio decode check is not a standard row in the 008 harness",
+   "evidence-qa-harness: 未確認 rows have no plan to close them (human check request)"
+  ],
+  "text": "# Task (written by Lead / Grok Bot): 008 改善パス\ngame: 008-aizuri-angler\nkind: improve            # improve = existing game; new = build from article\ngaps:                    # chosen from skill_gaps.py output\n  - deterministic-gameplay-video: ripple rings and particles linger at highlight-cut seams\n  - evidence-qa-harness: audio decode check is not a standard row in the 008 harness\n  - evidence-qa-harness: 未確認 rows have no plan to close them (human check request)\nbgm_lufs: -16\nloops: bgm sea wind reel drag\noneshots: atari awase catch catch_big nibble snap splash ui\nrecord_query: record=30&seed=16&bot=1\n\n## Builder work (only these)\n1. Record mode seam fix (main.js installRecorder): when a filmed frame follows one or more skipped frames,\n   hide every visible ripple and fleck BEFORE rendering that frame. Make __rec.step() also return\n   `seam` (true on that frame) and `staleFx` (how many ripples+flecks were visible just before clearing).\n   Keep everything else in record mode identical (same mask, same audio log timing).\n2. qa/harness.mjs: add row R17 \"all sound files decode\": in the page, fetch and decodeAudioData every file\n   audio.js loads; evidence = list of names + durations in evidence.json; mark broken if any fails.\n   Add R17 to qa/brief.md.\n3. qa/human-check.md: the 3 exact questions for the owner that would close R03/R05 (音の聞こえ方, 揺れの感じ),\n   each answerable in one word on an iPhone.\n4. Run ./check.sh until it prints ALL CHECKS PASSED. Update qa/handoff.md.\n",
+  "path": "/workspace/ai-games-lab-build/team/tasks/008-v1.md"
+ },
+ "round": 1,
+ "nodes": {
+  "lead_plan": {
+   "status": "done",
+   "end": "2026-12-05 19:14:54",
+   "sec": 0.0,
+   "input": {
+    "memory": "/workspace/ai-games-lab-build/team/memory.md",
+    "task": "/workspace/ai-games-lab-build/team/tasks/008-v1.md"
+   },
+   "output": {
+    "gaps_chosen": [
+     "deterministic-gameplay-video: ripple rings and particles linger at highlight-cut seams",
+     "evidence-qa-harness: audio decode check is not a standard row in the 008 harness",
+     "evidence-qa-harness: 未確認 rows have no plan to close them (human check request)"
+    ],
+    "builder_prompt": "/workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/builder-prompt.md",
+    "open_gaps_total": 40
+   },
+   "history": [
+    {
+     "status": "done",
+     "at": "2026-12-05 19:14:54",
+     "round": 0,
+     "sec": 0.0
+    }
+   ]
+  },
+  "builder": {
+   "status": "done",
+   "start": "2026-12-05 20:04:54",
+   "log": "/workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/builder-r1.log",
+   "end": "2026-12-05 20:21:36",
+   "sec": 1002.4,
+   "input": {
+    "prompt": "/workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/builder-prompt-r1.md",
+    "model": "swe-2-1-high"
+   },
+   "output": {
+    "log": "/workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/builder-r1.log",
+    "exit": 0,
+    "changed": [
+     "games/004-depot-restore/blender/__pycache__/preview_sheet.cpython-313.pyc",
+     "games/008-aizuri-angler/README.md",
+     "games/008-aizuri-angler/audio.js",
+     "games/008-aizuri-angler/game-core.js",
+     "games/008-aizuri-angler/index.html",
+     "games/008-aizuri-angler/main.js",
+     "games/008-aizuri-angler/playtest.mjs",
+     "games/008-aizuri-angler/qa/brief.md",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-bite.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-cast-aim.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-caught.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-dusk.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-fight.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-linebreak.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-nibble.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-result.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-title.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-waiting.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/evidence.json",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-bite.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-cast-aim.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-caught.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-dusk.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-fight.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-linebreak.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-nibble.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-result.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-title.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-waiting.jpg",
+     "games/008-aizuri-angler/qa/handoff.md",
+     "games/008-aizuri-angler/qa/harness.mjs",
+     "games/008-aizuri-angler/qa/playtest-report.json",
+     "games/008-aizuri-angler/style.css",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-20-26-457Z/",
+     "games/008-aizuri-angler/qa/human-check.md"
+    ]
+   },
+   "history": [
+    {
+     "status": "done",
+     "at": "2026-12-05 19:28:02",
+     "round": 0,
+     "sec": 788.3
+    },
+    {
+     "status": "failed",
+     "at": "2026-12-05 20:03:27",
+     "round": 1,
+     "sec": 5.3
+    },
+    {
+     "status": "done",
+     "at": "2026-12-05 20:21:36",
+     "round": 1,
+     "sec": 1002.4
+    }
+   ]
+  },
+  "art_brief": {
+   "status": "done",
+   "end": "2026-12-05 19:14:54",
+   "sec": 0.0,
+   "output": {
+    "look_brief": "/workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/look-brief.md",
+    "mode": "extracted (existing game, no Opus call)",
+    "fonts": [
+     "Shippori Mincho B1",
+     "Yuji Syuku",
+     "Zen Antique",
+     "inherit",
+     "var(--brush)",
+     "var(--mincho)",
+     "var(--num)"
+    ]
+   },
+   "history": [
+    {
+     "status": "done",
+     "at": "2026-12-05 19:14:54",
+     "round": 0,
+     "sec": 0.0
+    }
+   ]
+  },
+  "checksh": {
+   "status": "done",
+   "end": "2026-12-05 20:22:37",
+   "sec": 57.0,
+   "output": {
+    "pass": true,
+    "rc": 0,
+    "tail": "playtest: 藍摺り夕釣り\n  ✓ 上手いbot: 平均8.1尾（7〜11）、夕マヅメ魚あり 7/14 seeds\n  ✓ 初心者bot: 平均7.3尾（5〜9）、0.45秒遅れ・竿あてなし\n  ✓ 無作為bot: 平均0.1尾、多くは0〜3尾（0,0,0,0,0,0,0,1,0,0,0,0,0,0）\n  ✓ ちょんちょんで合わせるbot: 空アワセ 平均29.9回、釣果は僅少\n  ✓ 時合限定: 夕マヅメ外のスズキ系 0件、窓内 8件（bite観測 217件）\n  ✓ 張り続ければ糸切れ、巻かなければバラシになる\n  ✓ 同じseedと入力で同じ状態、QA状態は実コアの局面\nplaytest passed: 7 checks\nharness evidence: qa/evidence/run-2026-12-05T11-21-41-368Z\nverdicts built=15 missing=0 broken=0 未確認=2; perf calls=92 tris=48880\nALL CHECKS PASSED\n"
+   },
+   "history": [
+    {
+     "status": "done",
+     "at": "2026-12-05 19:28:31",
+     "round": 0,
+     "sec": 29.1
+    },
+    {
+     "status": "done",
+     "at": "2026-12-05 20:03:57",
+     "round": 1,
+     "sec": 25.2
+    },
+    {
+     "status": "done",
+     "at": "2026-12-05 20:22:37",
+     "round": 1,
+     "sec": 57.0
+    }
+   ]
+  },
+  "sound_video": {
+   "status": "done",
+   "end": "2026-12-05 20:26:20",
+   "sec": 223.0,
+   "input": {
+    "game_hash": "735bf334b28dbe84"
+   },
+   "output": {
+    "sound_qa": "/workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/sound-qa-r1.json",
+    "video_cache": "miss 735bf334b28dbe84",
+    "video": "/workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/video-r1/play.mp4",
+    "seams": "/workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/video-r1/seams.json",
+    "ffprobe": {
+     "programs": [],
+     "stream_groups": [],
+     "streams": [
+      {
+       "codec_type": "video",
+       "r_frame_rate": "30/1",
+       "side_data_list": [
+        {}
+       ]
+      },
+      {
+       "codec_type": "audio",
+       "r_frame_rate": "0/0"
+      }
+     ],
+     "format": {
+      "duration": "73.466667"
+     }
+    }
+   },
+   "history": [
+    {
+     "status": "done",
+     "at": "2026-12-05 19:32:25",
+     "round": 0,
+     "sec": 233.8
+    },
+    {
+     "status": "done",
+     "at": "2026-12-05 20:26:20",
+     "round": 1,
+     "sec": 223.0
+    }
+   ]
+  },
+  "art_review": {
+   "status": "done",
+   "end": "2026-12-05 20:03:22",
+   "output": {
+    "response": "/workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/handoff/art_review.response.md"
+   },
+   "history": [
+    {
+     "status": "waiting",
+     "at": "2026-12-05 19:28:32",
+     "round": 0,
+     "sec": null
+    },
+    {
+     "status": "waiting",
+     "at": "2026-12-05 19:36:19",
+     "round": 0,
+     "sec": null
+    },
+    {
+     "status": "done",
+     "at": "2026-12-05 20:03:22",
+     "round": 0,
+     "sec": null
+    }
+   ]
+  },
+  "checker_r0": {
+   "status": "done",
+   "end": "2026-12-05 20:04:54",
+   "sec": 0.0,
+   "output": {
+    "file": "/workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/checker-r0.json",
+    "verdict": "FAIL"
+   },
+   "score": {
+    "Builder": "5/6",
+    "ArtDirector": "3/5",
+    "SoundVideo": "2/5",
+    "Lead": "4/4"
+   },
+   "history": [
+    {
+     "status": "done",
+     "at": "2026-12-05 20:04:54",
+     "round": 0,
+     "sec": 0.0
+    }
+   ]
+  },
+  "sv_rework_r1": {
+   "status": "done",
+   "end": "2026-12-05 20:21:40",
+   "sec": 4.2,
+   "output": {
+    "applied": [
+     "bgm:loudnorm loudnorm -18.15 -> -16.33 peak -2.31",
+     "reel:crossfade crossfade 4.65 -> 4.59"
+    ]
+   },
+   "history": [
+    {
+     "status": "done",
+     "at": "2026-12-05 20:21:40",
+     "round": 1,
+     "sec": 4.2
+    }
+   ]
+  },
+  "art_review_r1": {
+   "status": "offline",
+   "end": "2026-12-05 20:49:10",
+   "output": {
+    "request": "/workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/handoff/art_review_r1.request.md"
+   },
+   "history": [
+    {
+     "status": "waiting",
+     "at": "2026-12-05 20:22:38",
+     "round": 1,
+     "sec": null
+    },
+    {
+     "status": "offline",
+     "at": "2026-12-05 20:49:10",
+     "round": 1,
+     "sec": null
+    }
+   ],
+   "note": "Mac offline -> 未確認"
+  },
+  "checker_r1": {
+   "status": "done",
+   "end": "2026-12-05 20:49:18",
+   "sec": 0.0,
+   "output": {
+    "file": "/workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/checker-r1.json",
+    "verdict": "ESCALATE"
+   },
+   "score": {
+    "Builder": "6/6",
+    "ArtDirector": "3/3",
+    "SoundVideo": "4/5",
+    "Lead": "4/4"
+   },
+   "history": [
+    {
+     "status": "done",
+     "at": "2026-12-05 20:49:10",
+     "round": 1,
+     "sec": 0.1
+    },
+    {
+     "status": "done",
+     "at": "2026-12-05 20:49:18",
+     "round": 1,
+     "sec": 0.0
+    }
+   ]
+  },
+  "publish": {
+   "status": "done",
+   "end": "2026-12-05 20:49:24",
+   "sec": 6.7,
+   "output": {
+    "commit": "df57772",
+    "push_rc": 0,
+    "files": [
+     "games/008-aizuri-angler/README.md",
+     "games/008-aizuri-angler/audio.js",
+     "games/008-aizuri-angler/game-core.js",
+     "games/008-aizuri-angler/index.html",
+     "games/008-aizuri-angler/main.js",
+     "games/008-aizuri-angler/playtest.mjs",
+     "games/008-aizuri-angler/qa/brief.md",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-bite.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-caught.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-dusk.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-fight.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-linebreak.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-nibble.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-title.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/desktop-waiting.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-bite.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-cast-aim.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-caught.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-dusk.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-fight.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-linebreak.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-nibble.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-result.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-title.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T05-52-39-674Z/mobile-waiting.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/desktop-bite.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/desktop-cast-aim.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/desktop-caught.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/desktop-dusk.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/desktop-fight.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/desktop-linebreak.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/desktop-nibble.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/desktop-result.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/desktop-title.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/desktop-waiting.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/evidence.json",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/mobile-bite.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/mobile-cast-aim.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/mobile-caught.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/mobile-dusk.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/mobile-fight.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/mobile-linebreak.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/mobile-nibble.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/mobile-result.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/mobile-title.jpg",
+     "games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-21-41-368Z/mobile-waiting.jpg",
+     "games/008-aizuri-angler/qa/handoff.md",
+     "games/008-aizuri-angler/qa/harness.mjs",
+     "games/008-aizuri-angler/qa/human-check.md",
+     "games/008-aizuri-angler/qa/playtest-report.json",
+     "games/008-aizuri-angler/sound/bgm.m4a",
+     "games/008-aizuri-angler/sound/bgm.ogg",
+     "games/008-aizuri-angler/sound/reel.m4a",
+     "games/008-aizuri-angler/sound/reel.ogg",
+     "games/008-aizuri-angler/style.css"
+    ],
+    "tailnet_http": "000"
+   },
+   "history": [
+    {
+     "status": "done",
+     "at": "2026-12-05 20:49:24",
+     "round": 1,
+     "sec": 6.7
+    }
+   ]
+  },
+  "report": {
+   "status": "done",
+   "end": "2026-12-05 20:49:24",
+   "output": {
+    "draft": "/workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/report-draft.md"
+   },
+   "history": [
+    {
+     "status": "done",
+     "at": "2026-12-05 20:49:24",
+     "round": 1,
+     "sec": null
+    }
+   ]
+  }
+ },
+ "started": "2026-12-05 19:14:54",
+ "t0": 1796465694.376454,
+ "git_baseline": [
+  " D games/004-depot-restore/blender/__pycache__/preview_sheet.cpython-313.pyc"
+ ],
+ "need_check": false,
+ "need_sv": false,
+ "wall_s": 5671,
+ "exit": 0,
+ "notes": [
+  "20:10 replay from checker r0 after fixing 3 orchestrator/checker bugs (fixes gathered from wrong agent, A1 counted var()/inherit, A2/A5 parsed BRIEF lists); first r1 Devin call died with \"Permission denied error 13\" after 5 s"
+ ],
+ "escalated": [
+  "A2",
+  "S1"
+ ],
+ "commit_msg": "008 team v1: clear stale ripples at record cut seams (7->0), R17 sound decode row, human-check questions, novice bot, title cartouche/mobile camera/JP copy fixes (Opus review), BGM to -16 LUFS, reel loop crossfade, Stability AI credit on title",
+ "approved": {
+  "by": "owner pt77u 聞かないで全部進めて (private repo push pre-approved)",
+  "at": "2026-12-05 20:49:18"
+ }
+}

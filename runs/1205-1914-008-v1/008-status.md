@@ -1,0 +1,7 @@
+- 008 Builder: read inputs; starting recorder seam, R17 audio decode, human-check updates.
+- 008 Builder: recorder seam fix implemented; seed 16 probe showed seam=true frames, staleFx up to 2, ripples after seam 0.
+- 008 Builder: first ./check.sh passed; R17 decoded 13/13 sounds, 0 console errors, perf 92 calls / 48880 tris.
+- 008 Builder: ./check.sh passed 3/3; final verdicts 15 built / 0 missing / 0 broken / 2 未確認.
+- 008 Builder rework r1: novice bot added to game-core/playtest (avg 7.3 fish, no hook-window widening needed); mobile minimum text raised to 12px.
+- 008 Builder rework r1: Art Director fixes 1-3 applied; one-column title, portrait title/result camera composition, copy/seal fixes, and Powered by Stability AI credit.
+- 008 Builder rework r1: ./check.sh passed 3/3; final verdicts 15 built / 0 missing / 0 broken / 2 未確認; perf 92 calls / 48880 tris.

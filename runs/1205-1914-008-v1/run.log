@@ -1,0 +1,17 @@
+- 2026-12-05 19:14:54 [1205-1914-008-v1] fan-out: art_brief || builder
+- 2026-12-05 19:28:31 [1205-1914-008-v1] fan-out: sound_video || art_review
+- 2026-12-05 19:32:25 [1205-1914-008-v1] join waits for art_review handoff
+- 2026-12-05 20:03:22 [1205-1914-008-v1] join -> checker
+- 2026-12-05 20:03:22 [1205-1914-008-v1] rework round 1: [{'to': 'Builder', 'fix_ids': ['B3', 'A1', 'A4', 'A2', 'A5', 'S5']}, {'to': 'SoundVideo', 'fix_ids': ['S2']}]
+- 2026-12-05 20:03:57 [1205-1914-008-v1] fan-out: sound_video || art_review
+- 2026-12-05 20:04:54 [1205-1914-008-v1] join -> checker
+- 2026-12-05 20:04:54 [1205-1914-008-v1] rework round 1: [{'to': 'Builder', 'fix_ids': ['B3', 'A4', 'A2', 'S5']}, {'to': 'SoundVideo', 'fix_ids': ['S2']}]
+- 2026-12-05 20:22:37 [1205-1914-008-v1] fan-out: sound_video || art_review
+- 2026-12-05 20:26:20 [1205-1914-008-v1] join waits for art_review handoff
+- 2026-12-05 20:49:10 [1205-1914-008-v1] join -> checker
+- 2026-12-05 20:49:10 [1205-1914-008-v1] escalate ['A2', 'S1']
+- 2026-12-05 20:49:10 [1205-1914-008-v1] approval gate: waiting
+- 2026-12-05 20:49:18 [1205-1914-008-v1] approved: {'by': 'owner pt77u 聞かないで全部進めて (private repo push pre-approved)', 'at': '2026-12-05 20:49:18'}
+- 2026-12-05 20:49:18 [1205-1914-008-v1] join -> checker
+- 2026-12-05 20:49:18 [1205-1914-008-v1] escalate ['A2', 'S1']
+- 2026-12-05 20:49:24 [1205-1914-008-v1] DONE

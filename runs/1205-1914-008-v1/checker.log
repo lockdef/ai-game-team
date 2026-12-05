@@ -1,0 +1,16 @@
+$ python3 /workspace/ai-games-lab-build/team/checker.py /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1 0
+FAIL {'Builder': '5/6', 'ArtDirector': '1/5', 'SoundVideo': '2/5', 'Lead': '4/4'} route [{'to': 'Builder', 'fix_ids': ['B3', 'A1', 'A4', 'A2', 'A5', 'S5']}, {'to': 'SoundVideo', 'fix_ids': ['S2']}] esc ['S1']
+
+[rc=0 0s]
+$ python3 /workspace/ai-games-lab-build/team/checker.py /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1 0
+FAIL {'Builder': '5/6', 'ArtDirector': '3/5', 'SoundVideo': '2/5', 'Lead': '4/4'} route [{'to': 'Builder', 'fix_ids': ['B3', 'A4', 'A2', 'S5']}, {'to': 'SoundVideo', 'fix_ids': ['S2']}] esc ['S1']
+
+[rc=0 0s]
+$ python3 /workspace/ai-games-lab-build/team/checker.py /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1 1
+ESCALATE {'Builder': '6/6', 'ArtDirector': '3/3', 'SoundVideo': '4/5', 'Lead': '4/4'} route [] esc ['S1']
+
+[rc=0 0s]
+$ python3 /workspace/ai-games-lab-build/team/checker.py /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1 1
+ESCALATE {'Builder': '6/6', 'ArtDirector': '3/3', 'SoundVideo': '4/5', 'Lead': '4/4'} route [] esc ['S1']
+
+[rc=0 0s]

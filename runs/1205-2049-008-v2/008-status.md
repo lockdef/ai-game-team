@@ -1,0 +1,3 @@
+- 008 Builder improve pass 2: read inputs and current implementation; starting Art Director fixes 6, 7, and 10.
+- 008 Builder improve pass 2: fixes 6/7/10 implemented; ochre removed, dusk beni band retargeted, ripple rings rebuilt as broken twin hairlines.
+- 008 Builder improve pass 2: first ./check.sh passed after visual review; dusk band repositioned into the visible horizon gap and check passed again (92 calls / 48880 tris).

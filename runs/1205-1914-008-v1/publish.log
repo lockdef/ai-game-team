@@ -1,0 +1,14 @@
+$ git add games/008-aizuri-angler
+
+[rc=0 0s]
+$ git commit -q -m 008 team v1: clear stale ripples at record cut seams (7->0), R17 sound decode row, human-check questions, novice bot, title cartouche/mobile camera/JP copy fixes (Opus review), BGM to -16 LUFS, reel loop crossfade, Stability AI credit on title
+
+[rc=0 0s]
+$ git pull --rebase -q
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+
+[rc=128 0s]
+$ git push -q
+
+[rc=0 6s]

@@ -1,0 +1,172 @@
+{
+ "game": "008",
+ "round": 0,
+ "agents": {
+  "Builder": {
+   "score": "5/6",
+   "items": [
+    {
+     "id": "B1",
+     "pass": true,
+     "evidence": "handoff missing=0 broken=0 R17=built",
+     "fix": ""
+    },
+    {
+     "id": "B2",
+     "pass": true,
+     "evidence": "/workspace/ai-games-lab/games/008-aizuri-angler/qa/evidence/run-2026-12-05T11-03-32-740Z/evidence.json layout_fail=0 errors=0",
+     "fix": ""
+    },
+    {
+     "id": "B3",
+     "pass": false,
+     "evidence": "playtest-report novice avg=None competent avg=8.1 (random bot is not a novice)",
+     "fix": "playtest.mjs + game-core.js: add a \"novice\" bot (reacts 0.45 s late, hooks the first strong bite, no rod angle) to the report; if it averages <1 fish, widen the hook window until it does, keeping competent avg <= +15%"
+    },
+    {
+     "id": "B4",
+     "pass": true,
+     "evidence": "handoff draw calls: 92 / budget < 120",
+     "fix": ""
+    },
+    {
+     "id": "B5",
+     "pass": true,
+     "evidence": "git changes outside games/008-aizuri-angler: []",
+     "fix": ""
+    },
+    {
+     "id": "B6",
+     "pass": true,
+     "evidence": "qa/human-check.md questions=3",
+     "fix": ""
+    }
+   ]
+  },
+  "ArtDirector": {
+   "score": "3/5",
+   "items": [
+    {
+     "id": "A1",
+     "pass": true,
+     "evidence": "style.css families=['Shippori Mincho B1', 'Yuji Syuku', 'Zen Antique']",
+     "fix": ""
+    },
+    {
+     "id": "A3",
+     "pass": true,
+     "evidence": "glow grep hits=0 []",
+     "fix": ""
+    },
+    {
+     "id": "A4",
+     "pass": false,
+     "evidence": "smallest css font-size=10.0px",
+     "fix": "raise the smallest text to >= 12 px at 390x844"
+    },
+    {
+     "id": "A2",
+     "pass": false,
+     "evidence": "look-review verdict=FAIL fixes=10",
+     "fix": "apply Art Director fixes 1-3 exactly as written in /workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/look-review-r0.md (1. desktop-title, mobile-title → The 湾内夕景 subtitle box sits on top of  | 2. mobile-title (and mobile-result) → Portrait just slices the desktop | 3. desktop-title, desktop-fight, desktop-result → Copy fixes:)"
+    },
+    {
+     "id": "A5",
+     "pass": true,
+     "evidence": "review fixes=10 (<=10)",
+     "fix": ""
+    }
+   ]
+  },
+  "SoundVideo": {
+   "score": "2/5",
+   "items": [
+    {
+     "id": "S1",
+     "pass": false,
+     "evidence": "sound-qa oneshot hits!=1: [('catch', 2), ('nibble', 2)]; loop gaps>50ms: [('reel', 80)]",
+     "fix": "sound/catch.ogg: trim_first_hit; sound/nibble.ogg: trim_first_hit; sound/reel.ogg: close_gap",
+     "note": "needs Mac regeneration + an ear; not automatable here"
+    },
+    {
+     "id": "S2",
+     "pass": false,
+     "evidence": "bgm -18.15 LUFS (target -16.0); seam clicks: [('reel', 26.3)]",
+     "fix": "sound/bgm.ogg: loudnorm to -16.0 LUFS; sound/reel.ogg: crossfade the loop seam"
+    },
+    {
+     "id": "S3",
+     "pass": true,
+     "evidence": "play.mp4 audio=True fps=[30.0] dur=73.5s",
+     "fix": ""
+    },
+    {
+     "id": "S4",
+     "pass": true,
+     "evidence": "seams.json cuts=13 stale ripples at cut frames=0",
+     "fix": ""
+    },
+    {
+     "id": "S5",
+     "pass": false,
+     "evidence": "\"Stability AI\" in README=True index.html=False",
+     "fix": "index.html title screen: add a small credit line \"Powered by Stability AI\" in the existing credit style"
+    }
+   ]
+  },
+  "Lead": {
+   "score": "4/4",
+   "items": [
+    {
+     "id": "L1",
+     "pass": true,
+     "evidence": "memory read 2026-12-05 19:14:54 sha1=48a6f28692",
+     "fix": ""
+    },
+    {
+     "id": "L2",
+     "pass": true,
+     "evidence": "gaps chosen=3",
+     "fix": ""
+    },
+    {
+     "id": "L3",
+     "pass": true,
+     "evidence": "round=0",
+     "fix": ""
+    },
+    {
+     "id": "L4",
+     "pass": true,
+     "evidence": "team/kpi.jsonl exists",
+     "fix": ""
+    }
+   ]
+  }
+ },
+ "unverified": [
+  "釣りの手触り・楽しさ（人が遊ぶまで）",
+  "音の聞こえ方（人の耳）"
+ ],
+ "escalated": [
+  "S1"
+ ],
+ "route": [
+  {
+   "to": "Builder",
+   "fix_ids": [
+    "B3",
+    "A4",
+    "A2",
+    "S5"
+   ]
+  },
+  {
+   "to": "SoundVideo",
+   "fix_ids": [
+    "S2"
+   ]
+  }
+ ],
+ "verdict": "FAIL"
+}

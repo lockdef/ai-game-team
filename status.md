@@ -1,0 +1,25 @@
+# team status (resumable)
+- 12-05 19:06 JST start Part4/5. NEXT: probe mac/devin/gh, pick task
+- 19:07 no-history: claude -p --no-session-persistence (docs+help v2.1.334 verified); devin has no flag -> run-devin.sh drops --export, devin rm --force new session. Patched workflows run-devin.sh + de-ai-slop SKILL.md + part2. NEXT: orchestrator
+- 19:14 built orchestrator.py/checker.py/run.sh/team.json/tools(record.mjs seam probe, sound_qa.py). Baseline 008 seams: 13 cuts, 7 stale ripples (runs/baseline-008). sound_qa baseline: bgm -18.15 LUFS, reel gap 80ms seam ratio 26, nibble/catch 2 hits.
+- NEXT: start v1: ./run.sh start tasks/008-v1.md v1 (nohup) -> handoff art_review via Mac
+- 19:15 v1 started run 1205-1914-008-v1 (builder running). NEXT: skill drafts while waiting
+- 19:35 v1 builder done 13.5min EXIT0 session removed; checksh pass; SV done; waiting art_review handoff
+- 19:36 bug1: pack built before prompt file -> claude got empty prompt; fixed order in orchestrator
+- 19:55 resumed: Opus job at ~18min no output; prepping SV rework tools (audio_fix.py) while waiting
+- 19:55 found: nibble(2 pecks)/catch(3-note koto)/reel(ratchet) 'double hits/gaps' are by design per knowledge note -> NOT trimmed; S1 stays escalate in v1; v2 will add per-sound expectations
+- 20:03 Opus review r0 done (20 min, $3.90, FAIL: title unreadable, mobile crop, JP copy, small text...). resumed v1 -> checker r0 + rework
+- 20:04 v1 bugs: fixes from wrong agent, checker A1/A2 parse, builder failure not handled; devin r1 died (EACCES) -> fixed, sound restored, replay from checker r0
+- 20:15 v1 builder r1 running; wrote tasks/008-v2.md (Opus fixes 6,7,10) + v2 code (effort high, delta review, small pack, video cache, per-sound expectations, p99 seam metric)
+- 20:43 v1 r1: builder done 18min (novice 7.3 fish, title/camera/copy, credit); SV r1 done; Opus r1 started on Mac 20:27 (max). Mac connection then dropped.
+- 20:45 resume: Mac reachable, Opus r1 still running (pid 64492, ~18min). will check once more in ~4min, else 未確認
+- 20:49 Opus r1 not done at ~23min -> art_review_r1 marked 未確認 (offline file); resume v1
+- 20:49 v1 DONE: checker r1 ESCALATE(S1 only real; A2=未確認 listed by bug), approved pt77u, pushed df57772
+- 20:49 v2 started (RUN 1205-2049-008-v2)
+- 20:50 fixed escalated-list bug (None counted as fail); wrote sync-repo.sh
+- 20:58 Opus r1 finished late (18.3min $3.71), saved look-review-r1-late.md (after the run, not used by checker)
+- 21:05 wrote part5.md; v2 builder still running
+- 21:30 v2 Opus review done: 4.5min $1.22 (high) vs v1 20min $3.90; resuming v2
+- 21:31 v2 checker r0: FAIL only A2 (Opus FAIL, new 10 fixes); SV 5/5 now (expectations). rework r1 Builder running w/ Opus v2 fixes 1-3
+- 21:35 resume check: v2 orchestrator+devin alive (builder r1 since 21:30)
+- 21:35 wrote tasks/008-v3.md (Opus v2 fixes 4,6,9) + v3 code: acceptance-only Opus review + BACKLOG

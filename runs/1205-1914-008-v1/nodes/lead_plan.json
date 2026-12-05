@@ -1,0 +1,26 @@
+{
+ "status": "done",
+ "end": "2026-12-05 19:14:54",
+ "sec": 0.0,
+ "input": {
+  "memory": "/workspace/ai-games-lab-build/team/memory.md",
+  "task": "/workspace/ai-games-lab-build/team/tasks/008-v1.md"
+ },
+ "output": {
+  "gaps_chosen": [
+   "deterministic-gameplay-video: ripple rings and particles linger at highlight-cut seams",
+   "evidence-qa-harness: audio decode check is not a standard row in the 008 harness",
+   "evidence-qa-harness: 未確認 rows have no plan to close them (human check request)"
+  ],
+  "builder_prompt": "/workspace/ai-games-lab-build/team/runs/1205-1914-008-v1/builder-prompt.md",
+  "open_gaps_total": 40
+ },
+ "history": [
+  {
+   "status": "done",
+   "at": "2026-12-05 19:14:54",
+   "round": 0,
+   "sec": 0.0
+  }
+ ]
+}
