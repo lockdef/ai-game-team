@@ -1,0 +1,40 @@
+{
+ "before": {
+  "desktop": {
+   "calls": 84,
+   "triangles": 48948,
+   "programs": 13,
+   "frameMs": 26.89,
+   "wall120ms": 7625,
+   "note": "swiftshader CPU raster: frameMs is relative only"
+  },
+  "mobile": {
+   "calls": 64,
+   "triangles": 15350,
+   "programs": 11,
+   "frameMs": 8.52,
+   "wall120ms": 2521,
+   "note": "swiftshader CPU raster: frameMs is relative only"
+  }
+ },
+ "after": {
+  "desktop": {
+   "calls": 84,
+   "triangles": 48948,
+   "programs": 13,
+   "frameMs": 29.24,
+   "postSamples": 0,
+   "wall120ms": 8293,
+   "note": "swiftshader CPU raster: frameMs is relative only"
+  },
+  "mobile": {
+   "calls": 64,
+   "triangles": 15350,
+   "programs": 11,
+   "frameMs": 9.53,
+   "postSamples": 0,
+   "wall120ms": 2768,
+   "note": "swiftshader CPU raster: frameMs is relative only"
+  }
+ }
+}

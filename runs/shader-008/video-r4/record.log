@@ -1,0 +1,11 @@
+begin {"frames":5401,"filmed":65.46666666666667}
+300 10.0s fight 112ms/frame
+600 20.0s fight 111ms/frame
+900 30.0s fight 109ms/frame
+1200 40.0s fight 109ms/frame
+1500 50.0s caught 109ms/frame
+1800 60.0s caught 110ms/frame
+2100 70.0s result 111ms/frame
+seams 13 stale 0
+done 2204 frames 245s
+mix 73.47 s, was -21.5 LUFS -> -16, peak 0.95
