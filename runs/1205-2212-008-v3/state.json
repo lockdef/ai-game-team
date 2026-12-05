@@ -226,7 +226,7 @@
      "sec": null
     }
    ],
-   "note": "Mac offline -> 未確認"
+   "note": "folded into shader-loop r0 Opus review (acceptance); mobile result screen 未確認"
   },
   "checker_r0": {
    "status": "done",
@@ -271,7 +271,7 @@
      "sec": null
     }
    ],
-   "note": "Mac offline -> 未確認"
+   "note": "folded into shader-loop r0 Opus review (acceptance); mobile result screen 未確認"
   },
   "checker_r1": {
    "status": "done",

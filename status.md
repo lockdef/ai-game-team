@@ -101,3 +101,6 @@
 - 06:15 Opus r4 in (1128 s max incl. Mac sleep): water7 sky8 paper8 light8 outl8 post8 perf8 bench7. Only fix = water-line-weight (escalated) -> loop STOPS (stuck), no r5. Final = r4 4de7ccb
 - 06:15 compare.md finalized (scores r0-r4, builder model/time, opus time, before-after, stuck item + 3 options)
 - 06:16 part4.md final + skill shader-section draft lessons
+- 06:16 part5/START HERE final; synced (guard rc above) + committed locally
+- 06:16 pushed lockdef/ai-game-team 6f2ee76 (name guard clean). WRAP-UP DONE. open: tailnet offline, water-line-weight owner choice, human checks
+- 06:18 fixes: Day4 (swe free on Teams t87u + v3 mobile result check), Day7 (weekly routine exists, first Sun 12/6 21:00; water fix), Tailscale restarted 06:20, v3 checker wording
