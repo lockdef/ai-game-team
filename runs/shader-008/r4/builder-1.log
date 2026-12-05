@@ -1,0 +1,37 @@
+Implemented the two routed shader/scene fixes. I’m running the full project check now; it will also verify the existing `night` QA state from the harness and regenerate the performance handoff.
+
+The fixed-shot probe passed once but was marginal once on mobile (9.91 ms against the 9.8 ms ceiling). I’m adding a purely output-preserving guard around the new dusk/night-only water math so the daytime fight measurement does not pay for effects whose uniforms are zero; the visual shader results remain unchanged when dusk or night is active.
+
+Done.
+
+### F1 — postfx / kento-zure + washi
+
+- Increased q=low print tooth from `0.07` to `0.16`. [print-shader.js:119-132](file:///workspace/ai-games-lab/games/008-aizuri-angler/print-shader.js)
+- Reworked beni misregistration to a 2 px upper-left paper gap using `offB` + `inB`; removed the overprint copy and `notInk` path. Thin beni hairlines fail `beniIn` and remain single lines. [print-shader.js:597-620](file:///workspace/ai-games-lab/games/008-aizuri-angler/print-shader.js)
+- Strengthened washi tooth/fibre multiplication to the requested values. [print-shader.js:610-620](file:///workspace/ai-games-lab/games/008-aizuri-angler/print-shader.js)
+- Visual check: sky, kasumi, sails, snow, crests, and mobile float body show visible grain/fibre; torii and float tip show the paper gap. Sample paper-area mean luminance moved only about `0.05–0.60%`, below the 2% limit.
+
+### F2 — lighting / water time of day
+
+- Added dusk deepening to water while preserving the far light band. [print-shader.js:367-373](file:///workspace/ai-games-lab/games/008-aizuri-angler/print-shader.js)
+- Replaced the moon column with row-hashed staggered dash widths and centres. Desktop/mobile night shots now show uneven staggered dashes rather than a ladder. [print-shader.js:434-446](file:///workspace/ai-games-lab/games/008-aizuri-angler/print-shader.js)
+- Changed `boatWood nightAmt` from `0.5` to `0.75`; the night bow is visibly darker than daytime but still lighter than surrounding water. [main.js:497-501](file:///workspace/ai-games-lab/games/008-aizuri-angler/main.js)
+- Added output-preserving uniform guards around dusk/night-only water math and around beni-only post taps, so the daytime fight performance measurement does not pay for mathematically zero-weight effects. No visual output or draw-call count changes.
+
+### QA / performance
+
+- `./check.sh`: **ALL CHECKS PASSED**
+  - Harness verdicts: `built=19`, `missing=0`, `broken=0`, `未確認=2`
+- `shader_shots` final probe:
+  - q=high: **84 draw calls / 48,948 triangles**, 27.07 ms SwiftShader
+  - q=low: **64 draw calls / 15,350 triangles**, 7.22 ms SwiftShader — within the `<= 9.8 ms` ceiling
+- Final harness measurement:
+  - q=high: **84 draw calls / 48,948 triangles**, 25.59 ms
+  - q=low: **64 draw calls / 15,350 triangles**, 9.17 ms
+- Post samples remain `0`; no new render targets or draw calls. q=low still disables the post pass.
+- Existing `__qa.setState('night')` verified through harness R21: 18:52, waiting, `night=0.895`, `nightMarks=true`.
+- `qa/handoff.md` updated with both harness and `shader_shots` numbers. [handoff.md:36-48](file:///workspace/ai-games-lab/games/008-aizuri-angler/qa/handoff.md)
+- `LICENSES.md` remains accurate; no new models, textures, fonts, or sounds were added.
+- Builder milestones appended to `/workspace/ai-games-lab-build/team/runs/shader-008/r4/builder-status.md`.
+SESSION-REMOVED flat-earthworm
+EXIT 0

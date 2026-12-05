@@ -83,3 +83,21 @@
 - 05:03 shader-loop r3 shots: {"desktop": [84, 28.01], "mobile": [64, 8.31]} errors=0 night=['night', 'night']
 - 05:03 shader-loop r3 pack ready (REVIEW) 1427 KB
 - 05:03 shader-loop r3 READY FOR OPUS (pack at runs/shader-008/r3/pack.tgz)
+- 05:14 pushed ai-game-team 98bebda (approved card; name guard clean)
+- 05:23 shader-loop r3 scores {"water": 7, "sky": 8, "paper": 6, "lighting": 7, "outlines": 8, "postfx": 6, "perf": 9, "benchmark": 7} low=['water', 'paper', 'lighting', 'postfx', 'benchmark'] repeat=['water-line-weight'] -> BUILD r4: F1:kento-zure-visible, F2:land-time-of-day-ramp
+- 05:24 shader r3 scored (939 s max): water7 sky8 paper6 light7 outl8 post6 perf9 bench7. STUCK: water-line-weight (routed r1-r3, water 7->7) escalated to owner. r4 build start (swe-2-1-max) F1 kento-zure, F2 time-of-day/moon; after_build 4 chained
+- 05:24 shader-loop r4 builder start (Devin swe-2-1-max)
+- 05:37 wrote shader-loop/video.sh (final play video recipe)
+- 05:53 shader-loop r4 builder done; check.sh PASS
+- 05:53 shader-loop r4 published: 4de7ccb 008 shader loop r4: lighting postfx fixes from Opus review r3
+- 05:54 shader-loop r4 shots: {"desktop": [84, 29.24], "mobile": [64, 9.53]} errors=0 night=['night', 'night']
+- 05:54 shader-loop r4 pack ready (REVIEW) 1443 KB
+- 05:54 shader-loop r4 READY FOR OPUS (pack at runs/shader-008/r4/pack.tgz)
+- 05:56 r4 PASS + published 4de7ccb (desktop 29.2 ms, mobile 9.53 ms). Opus r4 REVIEW (max) started on Mac; recording video-r4 detached
+- 06:00 shader-loop video r4: /workspace/ai-games-lab-build/team/runs/shader-008/video-r4/play.mp4 73.466667s
+- 06:04 resume: Opus r4 was running on Mac (9 min) when Mac went offline again; video-r4 done. wrap-up docs in parallel
+- 06:14 Mac back (t93u). original Opus r4 process still alive (no partial output yet); letting it finish, restart if not done by 06:25
+- 06:15 shader-loop r4 scores {"water": 7, "sky": 8, "paper": 8, "lighting": 8, "outlines": 8, "postfx": 8, "perf": 8, "benchmark": 7} low=['water', 'benchmark'] repeat=[] -> PUBLISH + ESCALATE (stuck: )
+- 06:15 Opus r4 in (1128 s max incl. Mac sleep): water7 sky8 paper8 light8 outl8 post8 perf8 bench7. Only fix = water-line-weight (escalated) -> loop STOPS (stuck), no r5. Final = r4 4de7ccb
+- 06:15 compare.md finalized (scores r0-r4, builder model/time, opus time, before-after, stuck item + 3 options)
+- 06:16 part4.md final + skill shader-section draft lessons

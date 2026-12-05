@@ -1,0 +1,4 @@
+- inspected r3 review and implemented F1/F2 shader-scene edits
+- r4 implementation complete: F1 visible washi/kento-zure and F2 staggered moon/dusk water/night boat applied; existing night QA state verified as 18:52 waiting with R21 built.
+- r4 visual/perf probe complete: shader_shots q=high 84 calls/48948 triangles/27.07 ms, q=low 64 calls/15350 triangles/7.22 ms; crops confirm paper grain/fibres, 2 px beni gaps, staggered moon dashes, dusk-deepened near water, and darker night bow.
+- r4 final verification complete: ./check.sh ended ALL CHECKS PASSED; harness q=high 84/48948/25.59 ms, q=low 64/15350/9.17 ms; qa/handoff.md updated with shader_shots numbers.

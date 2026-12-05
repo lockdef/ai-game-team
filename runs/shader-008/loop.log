@@ -19,3 +19,10 @@
 - 05:02 shader-loop r3 published: 7a51629 008 shader loop r3: lighting perf postfx water fixes from Opus review r2
 - 05:03 shader-loop r3 shots: {"desktop": [84, 28.01], "mobile": [64, 8.31]} errors=0 night=['night', 'night']
 - 05:03 shader-loop r3 pack ready (REVIEW) 1427 KB
+- 05:23 shader-loop r3 scores {"water": 7, "sky": 8, "paper": 6, "lighting": 7, "outlines": 8, "postfx": 6, "perf": 9, "benchmark": 7} low=['water', 'paper', 'lighting', 'postfx', 'benchmark'] repeat=['water-line-weight'] -> BUILD r4: F1:kento-zure-visible, F2:land-time-of-day-ramp
+- 05:24 shader-loop r4 builder start (Devin swe-2-1-max)
+- 05:53 shader-loop r4 builder done; check.sh PASS
+- 05:53 shader-loop r4 published: 4de7ccb 008 shader loop r4: lighting postfx fixes from Opus review r3
+- 05:54 shader-loop r4 shots: {"desktop": [84, 29.24], "mobile": [64, 9.53]} errors=0 night=['night', 'night']
+- 05:54 shader-loop r4 pack ready (REVIEW) 1443 KB
+- 06:15 shader-loop r4 scores {"water": 7, "sky": 8, "paper": 8, "lighting": 8, "outlines": 8, "postfx": 8, "perf": 8, "benchmark": 7} low=['water', 'benchmark'] repeat=[] -> PUBLISH + ESCALATE (stuck: )

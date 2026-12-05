@@ -19,4 +19,8 @@ Use after the style is in and check.sh passes, when the owner wants the finish o
    - The biggest single gain was print grain/baren in the material shaders themselves (paper 3 → 6), because q=low had no post pass, so mobile finally got texture.
    - A runtime MSAA "auto step-down" keyed on frameMsAvg (which includes the rAF interval) turned AA off entirely under swiftshader; floor it at 2 samples on q=high.
    - Inverted hulls do nothing on flat discs (fish shadows): extrude in screen space from the projected centre.
-   - Opus max review of a 1.3 MB pack takes about 15 min; budget 5 rounds ≈ 5 × (Builder 30–60 min + Opus 15 min).
+   - Opus max review of a 1.3–1.4 MB pack takes 15–22 min; budget 5 rounds ≈ 5 × (Builder 30–80 min + Opus 15–22 min).
+   - MSAA on the post RT tripled swiftshader frameMs (27 → 82); FXAA-style edge AA inside the existing post pass gave the same edges at 28 ms (perf 7 → 9).
+   - Washi tooth/fibre must be applied in sRGB-perceptual amounts (±8 levels on paper white); ±3.5% linear was invisible (paper 6 → 8 in r4).
+   - Procedural crest lines that change seed per row break at row boundaries (fwidth spikes → straight dashes/dots). Fix derivatives per row, or use authored stroke textures. 008 water stuck at 7 for 3 rounds on this.
+   - Result 008: 6 of 8 axes at 8 after 4 rounds; water and benchmark at 7 (escalated, options in compare.md).
