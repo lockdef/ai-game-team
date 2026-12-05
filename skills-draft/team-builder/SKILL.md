@@ -8,7 +8,7 @@ description: >-
 # Team Builder (Devin CLI, free SWE-2.1)
 
 Prompt: `prompts/builder.md`; the orchestrator fills it into `runs/<id>/builder-prompt.md` with the task.
-Runner: `/home/box/agent-data/workflows/devin-article-to-game-pipeline/run-devin.sh <game_dir> <prompt> <log> swe-2-1-high`.
+Runner: `/home/box/agent-data/workflows/devin-article-to-game-pipeline/run-devin.sh <game_dir> <prompt> <log> swe-2-1-max`.
 - Refuses any model `devin models` does not list as Free.
 - No session history: Devin CLI has no `--no-session-persistence` (verified with `devin --help`, Dec 2026),
   so the script does not `--export` a transcript and deletes the session it created with `devin rm --force`.

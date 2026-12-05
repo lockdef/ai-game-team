@@ -11,7 +11,7 @@
   - Japanese copy is checked against guide sites, not by a native-speaking game writer. Ask the user to flag any line that feels off, and keep a running list of phrases they've rejected.
   - The banned-look grep misses canvas or shader glow (bloom strength, additive blending). Add a pixel metric such as saturation or hue-spread histograms per screenshot.
   - No automatic check that a texture's baked text uses the chosen fonts.
-  - Opus review cost (about $11 for one 007 v4 pass) is not tracked per build. Log the cost each time.
+  - Opus review wall time per call: track time and usage-limit headroom (subscription), not dollars.
 
 ## deterministic-gameplay-video  (5 open)
   last: - 2026-12-05 drafts: initial version from 007 v1–v5 and 008 builds (no retro yet)

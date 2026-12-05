@@ -1,0 +1,70 @@
+
+## art-style-research-to-threejs  (4 open)
+  last: - 2026-12-05 drafts: initial version from 007 v1–v5 and 008 builds (no retro yet)
+  - Real-GPU fps on iPhone or Android has never been measured; only the M2 Max (headless) and swiftshader have. Add a phone check, even just a screenshot of the HUD fps counter from the user.
+  - Style fidelity is judged by us or Opus from screenshots. There is no side-by-side check by a human expert, and no metric such as palette coverage or line-density histogram.
+  - Tier auto-downgrade thresholds (18.5 ms) are untested on low-end hardware.
+  - The 008 v2 fixes (water, framing) were done once. Nothing has proven that the checklist prevents the "flat CG" first pass; verify on the next new style.
+
+## de-ai-slop-look-review  (4 open)
+  last: - 2026-12-05 drafts: initial version from 007 v1–v5 and 008 builds (no retro yet)
+  - Japanese copy is checked against guide sites, not by a native-speaking game writer. Ask the user to flag any line that feels off, and keep a running list of phrases they've rejected.
+  - The banned-look grep misses canvas or shader glow (bloom strength, additive blending). Add a pixel metric such as saturation or hue-spread histograms per screenshot.
+  - No automatic check that a texture's baked text uses the chosen fonts.
+  - Opus review wall time per call: track time and usage-limit headroom (subscription), not dollars.
+
+## deterministic-gameplay-video  (5 open)
+  last: - 2026-12-05 drafts: initial version from 007 v1–v5 and 008 builds (no retro yet)
+  - **Ripple rings and particles linger at the highlight-cut seams** (008). Fix: at a cut, fast-forward or clear the transient effects (call each effect's `update` with the skipped dt, or reset its pool
+  - The mixdown is a hand-written mirror of `audio.js`, so it can drift silently when `audio.js` changes. Next build: drive both from one shared mix table (JSON) or render with an OfflineAudioContext in
+  - Nobody has watched the full videos at 1× on a phone. Ask the user for a quick check, or at least scrub the whole contact sheet.
+  - 30 fps on the box. 60 fps on the Mac is unproven end to end (the capture stalled).
+  - Nothing yet automates the check that the bot run "looks like a person playing" (it can be too perfect). Consider adding small input noise in record mode.
+
+## devin-article-to-game-pipeline  (4 open)
+  last: - 2026-12-05 drafts: initial version from 007 v1–v5 and 008 builds (no retro yet)
+  - The write scope is enforced only by the prompt (`--permission-mode dangerous`). Test `--sandbox` with the autonomous permission mode and Write(...) scopes so writes outside the game folder are reall
+  - The free status of swe-2-1 ends Dec 8 2026 PT. After that, `run-devin.sh` will refuse to run. Decide the fallback with the user before then.
+  - Run time and token use per game are not logged. Add the start and end times and the session size to the status file.
+  - No automated check that the README cites a URL for every decision. Add a grep that counts source URLs per section.
+
+## evidence-qa-harness  (4 open)
+  last: - 2026-12-05 drafts: initial version from 007 v1–v5 and 008 builds (no retro yet)
+  - 未確認 rows (sound audibility, feel, shake) have no plan to close them. Next build, add one "human check" request to the user with the 2–3 exact questions.
+  - The harness is copied and edited per game (319 lines). Extract the generic parts (server, CDP, capture, layout scan, perf, handoff writer) into `shared/qa/` and keep only states and rows per game.
+  - The audio decode check is in 007's browser-check but not in the 008 harness. Make it a standard row.
+  - Does the novice bot model a real beginner? Its parameters are guessed. Calibrate them against one recorded human run when the user plays.
+
+## game-audio-audio-studio-mcp  (4 open)
+  last: - 2026-12-05 drafts: initial version from 007 v1–v5 and 008 builds (no retro yet)
+  - Takes were chosen **by spectrogram and metrics, not by ear**. Nobody has listened on real speakers or a phone before shipping. Next build: send a 20–30 s audition MP3 of the picks to the user (or pl
+  - The Web Audio mix levels (gains, ducking) are hand-set and unmeasured in the browser. Add an offline render of a play session and check its integrated LUFS and peak (the mixdown in the deterministic
+  - Pitch jitter and multiple variations of frequent SFX were not used in 007 or 008 (one take per sound). Try 2–3 variants for the most frequent one-shot.
+  - Licence threshold: re-check the Community License text each build in case it changed.
+
+## game-build-skill-retro  (3 open)
+  last: - 2026-12-05 drafts: initial version from 007 v1–v5 and 008 builds (no retro yet)
+  - This retro has never been run. The first run will show whether the friction log actually gets filled during a build or only reconstructed afterwards. If it is only reconstructed, add a status-log ho
+  - Routing rules for genre skills are thin (only racing exists). Decide after the second game in a genre whether its notes become a skill.
+  - There is no measure of skill quality across builds. Candidates: friction rows per build, open gaps over time, and how many first-pass check failures each build has.
+
+## krita-kritapilot-textures  (4 open)
+  last: - 2026-12-05 drafts: initial version from 007 v1–v5 and 008 builds (no retro yet)
+  - The exact plugin install steps were not recorded at install time. Verify them against the kritapilot README on a fresh box and fix step 3.
+  - The roughness under tyre marks is still the old value. It was never tuned for the v4 road (a 007 leftover).
+  - The texture-to-screen check is visual only. Add a texel-density check (px/m against the camera distance) and a tiling-visibility screenshot at 20 m and 60 m.
+  - Krita's AI and ComfyUI features in kritapilot are untested. If they are used, check the licence of any generated image.
+
+## racing-game-feel  (4 open)
+  last: - 2026-12-05 drafts: initial version from 007 v1–v5 and 008 builds (no retro yet)
+  - The drift assist values are proven only by bots. No human has played since v5. Ask the user for a lap time and a 1-line feel note.
+  - Wall hits are still weak in feel (planned: stronger shake, sound layering, a short speed scrub).
+  - Not done: a replay mode, a sky that changes with the time of day, the roughness tweak under tyre marks, and a v5 GPU benchmark on the Mac.
+  - In the video the ghost overlaps the AUTO line, because the bot and the staff ghost are the same driver. For videos, use a different ghost or hide it.
+
+## vrm-avatar-threejs-private-assets  (4 open)
+  last: - 2026-12-05 drafts: initial version from 007 v1–v5 and 008 builds (no retro yet)
+  - The extraction-resistance requirement ("not easily extracted") is met only by private serving. Nothing obfuscates the data or blocks a direct download for someone already on the tailnet. Confirm wit
+  - The optimisation script is not saved as a reusable helper. Next time a model is processed, save it next to this skill.
+  - Expression usage (blink, mouth) in gameplay is minimal and untested on VRM1 models.
+  - Only one model has been tested. Run the axis-measuring pose code against a second VRM.

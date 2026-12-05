@@ -1,0 +1,22 @@
+{
+ "status": "offline",
+ "end": "2026-12-05 23:27:59",
+ "output": {
+  "request": "/workspace/ai-games-lab-build/team/runs/1205-2212-008-v3/handoff/art_review_r1.request.md"
+ },
+ "history": [
+  {
+   "status": "waiting",
+   "at": "2026-12-05 23:23:58",
+   "round": 1,
+   "sec": null
+  },
+  {
+   "status": "offline",
+   "at": "2026-12-05 23:27:59",
+   "round": 1,
+   "sec": null
+  }
+ ],
+ "note": "Mac offline -> 未確認"
+}

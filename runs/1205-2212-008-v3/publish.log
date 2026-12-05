@@ -1,0 +1,14 @@
+$ git add games/008-aizuri-angler
+
+[rc=0 0s]
+$ git commit -q -m 008-aizuri-angler: team run 1205-2212-008-v3
+
+[rc=0 0s]
+$ git pull --rebase -q
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+
+[rc=128 0s]
+$ git push -q
+
+[rc=0 5s]

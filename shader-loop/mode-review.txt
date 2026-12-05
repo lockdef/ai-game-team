@@ -1,0 +1,1 @@
+MODE REVIEW: compare before/ vs after/ shot by shot. "## DELTA": for each fix routed last round (routed-fixes.md; ids F1.. ), DONE / PARTIAL / NOT DONE with the shot that shows it, and any regression. Then score the AFTER shots. fixes = what still keeps an axis below 8 (same key if it is the same problem).

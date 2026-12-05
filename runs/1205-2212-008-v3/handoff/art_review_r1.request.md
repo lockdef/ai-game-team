@@ -1,0 +1,6 @@
+# HANDOFF art_review (Mac, Opus) — Lead/Grok Bot runs this
+Mac machineId 652b32fb-b5fd-46d5-8857-e388bd088b7e. If the Mac is offline: `touch /workspace/ai-games-lab-build/team/runs/1205-2212-008-v3/handoff/art_review.offline` and re-run (node becomes 未確認).
+1. CopyFromBox /workspace/ai-games-lab-build/team/runs/1205-2212-008-v3/art/pack.tgz -> ~/ai-games-lab-work/team/1205-2212-008-v3/pack.tgz
+2. Mac shell: `mkdir -p ~/ai-games-lab-work/team/1205-2212-008-v3 && cd ~/ai-games-lab-work/team/1205-2212-008-v3 && tar xzf pack.tgz && $HOME/.n/bin/claude -p --no-session-persistence --model opus --effort max --permission-mode default --allowedTools Read --output-format json "$(cat prompt-REVIEW.md)" > look-review.json 2>&1; echo EXIT $?` (run it in the foreground of a persistent Mac shell; a nohup child died once). Then `python3 -c "import json;d=json.load(open('look-review.json'));print(round(d['duration_ms']/1000),'s');open('look-review.out.md','w').write(d['result'])"` and put the wall time (and usage-limit headroom if shown) into handoff/art_review.time.txt (no dollars: subscription)
+3. CopyToBox ~/ai-games-lab-work/team/1205-2212-008-v3/look-review.out.md -> /workspace/ai-games-lab-build/team/runs/1205-2212-008-v3/handoff/art_review.response.md
+4. `/workspace/ai-games-lab-build/team/run.sh resume 1205-2212-008-v3`

@@ -4,3 +4,16 @@
 - 2026-12-05 21:30:39 [1205-2049-008-v2] fan-out: art_brief || builder
 - 2026-12-05 21:30:40 [1205-2049-008-v2] join -> checker
 - 2026-12-05 21:30:40 [1205-2049-008-v2] rework round 1: [{'to': 'Builder', 'fix_ids': ['A2']}]
+- 2026-12-05 21:45:49 [1205-2049-008-v2] fan-out: sound_video || art_review
+- 2026-12-05 21:49:30 [1205-2049-008-v2] join waits for art_review handoff
+- 2026-12-05 21:49:58 [1205-2049-008-v2] join -> checker
+- 2026-12-05 21:49:58 [1205-2049-008-v2] rework round 2: [{'to': 'Builder', 'fix_ids': ['A2']}]
+- 2026-12-05 22:06:07 [1205-2049-008-v2] fan-out: sound_video || art_review
+- 2026-12-05 22:09:39 [1205-2049-008-v2] join waits for art_review handoff
+- 2026-12-05 22:12:03 [1205-2049-008-v2] join -> checker
+- 2026-12-05 22:12:03 [1205-2049-008-v2] escalate ['A2']
+- 2026-12-05 22:12:03 [1205-2049-008-v2] approval gate: waiting
+- 2026-12-05 22:12:11 [1205-2049-008-v2] approved: {'by': 'owner pt77u: 聞かないで全部進めて (A2 escalated: Opus r2 FAIL, 5 fixes -> v3)', 'at': '2026-12-05 22:12:11'}
+- 2026-12-05 22:12:11 [1205-2049-008-v2] join -> checker
+- 2026-12-05 22:12:11 [1205-2049-008-v2] escalate ['A2']
+- 2026-12-05 22:12:18 [1205-2049-008-v2] DONE

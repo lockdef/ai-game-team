@@ -1,0 +1,12 @@
+$ python3 /workspace/ai-games-lab-build/team/checker.py /workspace/ai-games-lab-build/team/runs/1205-2212-008-v3 0
+FAIL {'Builder': '5/6', 'ArtDirector': '3/3', 'SoundVideo': '5/5', 'Lead': '4/4'} route [{'to': 'Builder', 'fix_ids': ['B5']}] esc []
+
+[rc=0 0s]
+$ python3 /workspace/ai-games-lab-build/team/checker.py /workspace/ai-games-lab-build/team/runs/1205-2212-008-v3 1
+PASS {'Builder': '6/6', 'ArtDirector': '3/3', 'SoundVideo': '5/5', 'Lead': '4/4'} route [] esc []
+
+[rc=0 0s]
+$ python3 /workspace/ai-games-lab-build/team/checker.py /workspace/ai-games-lab-build/team/runs/1205-2212-008-v3 1
+PASS {'Builder': '6/6', 'ArtDirector': '3/3', 'SoundVideo': '5/5', 'Lead': '4/4'} route [] esc []
+
+[rc=0 0s]

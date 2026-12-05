@@ -1,3 +1,7 @@
 - 008 Builder improve pass 2: read inputs and current implementation; starting Art Director fixes 6, 7, and 10.
 - 008 Builder improve pass 2: fixes 6/7/10 implemented; ochre removed, dusk beni band retargeted, ripple rings rebuilt as broken twin hairlines.
 - 008 Builder improve pass 2: first ./check.sh passed after visual review; dusk band repositioned into the visible horizon gap and check passed again (92 calls / 48880 tris).
+- 008 Builder rework r1: Art Director fixes 1-3 applied only; compact title strip, how-to time line, kentō-zure cue text, offset shadows removed, Yuji Syuku resubset with 掛かった coverage.
+- 008 Builder rework r1: ./check.sh passed 3 consecutive runs; latest evidence run-2026-12-05T12-39-20-820Z reviewed at desktop/mobile title, fight, and result (15 built / 0 missing / 0 broken / 2 未確認, 92 calls / 48880 tris).
+- 008 Builder rework r2: Art Director fixes 1-3 applied only; vertical 「湾内夕景」 subtitle box, exact sky topBand/cloud softness/kasumiPaper constants, and flat sumi tapered rod without an outline hull.
+- 008 Builder rework r2: ./check.sh passed 3 consecutive runs; latest evidence run-2026-12-05T12-55-53-311Z reviewed at desktop/mobile title, fight, dusk, and result (15 built / 0 missing / 0 broken / 2 未確認, 81 calls / 48576 tris).

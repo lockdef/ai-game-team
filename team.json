@@ -1,5 +1,5 @@
 {
- "devin_model": "swe-2-1-high",
+ "devin_model": "swe-2-1-max",
  "builder_timeout_s": 5400,
  "max_rounds": 2,
  "cache_video": false,
@@ -16,5 +16,7 @@
  },
  "mixdown": {
   "008-aizuri-angler": "/workspace/ai-games-lab-build/008-mixdown.py"
- }
+ },
+ "opus_effort": "max",
+ "opus_flags": "--no-session-persistence --model opus --effort max"
 }

@@ -1,0 +1,1 @@
+- B5: revert changes outside the game folder

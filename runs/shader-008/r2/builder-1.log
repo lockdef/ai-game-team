@@ -1,0 +1,45 @@
+Implemented shader round 2 in `games/008-aizuri-angler`.
+
+### F1 — outlines / MSAA
+- MSAA tuner now steps `4 -> 2` only, never below 2, and stops tuning once at 2. [main.js:1161-1173](file:///workspace/ai-games-lab/games/008-aizuri-angler/main.js)
+- Removed the artificial `frameMsAvg = 16.7` reset.
+- Final measured desktop `postSamples: 2`.
+- Supporting reliability fix: Space on the title screen now starts on the keydown event edge, using the same existing core rule. This prevents 140 ms QA key presses from falling between ~200 ms SwiftShader MSAA frames; no gameplay rules or UI copy changed. [main.js:801-808](file:///workspace/ai-games-lab/games/008-aizuri-angler/main.js)
+
+### F2 — print grain / performance
+- Replaced `pgHash` with the specified sin-free hash.
+- Woodgrain is now mottle-weighted figured grain at `0.05` strength instead of a uniform raster.
+- Applied the routed `PG_LOW` fallback after the first measurement exceeded 10.2 ms: q=low print materials skip the 28 px mottle octave. [print-shader.js:37-54](file:///workspace/ai-games-lab/games/008-aizuri-angler/print-shader.js)
+- Final q=low SwiftShader frameMs: **8.81 ms**, within the <=10.2 ms acceptance.
+
+### F3 — sky / night motifs
+- Broadened the paper/high kasumi into flat suyari-gasumi bands.
+- Replaced the two Gaussian beni glows with the specified single printed fukiage band. [print-shader.js:398-410](file:///workspace/ai-games-lab/games/008-aizuri-angler/print-shader.js)
+- Moved the moon to `(5, 9.4, -78.8)`, scale 1.5.
+- Stars use the requested lower y positions, omit `i = 4`, and render as one `InstancedMesh`. [main.js:468-493](file:///workspace/ai-games-lab/games/008-aizuri-angler/main.js)
+- Verified `night` QA state: 18:52, waiting, night uniform 0.895, night marks visible.
+
+### F4 — water
+- Added distance-weighted `nearW` line scaling to both contour and crest strokes.
+- Added the requested row-stable near-segment shortening.
+- Near contours now overprint as a second deep-blue block rather than a faint paper ghost.
+- Crest fade changed to `smoothstep(0.20, 0.46, vis)`, removing the middle-distance glitter band. [print-shader.js:278-336](file:///workspace/ai-games-lab/games/008-aizuri-angler/print-shader.js)
+
+### Verification
+`./check.sh` result:
+
+```text
+verdicts built=19 missing=0 broken=0 未確認=2
+ALL CHECKS PASSED
+```
+
+Final performance from `qa/handoff.md` / evidence `run-2026-12-05T18-06-21-285Z`:
+
+| quality | draw calls | triangles | programs | frameMs | postSamples |
+|---|---:|---:|---:|---:|---:|
+| q=high | **84** / <=100 | **48,948** / <300k | 13 | 82.94 ms SwiftShader CPU-raster | **2** |
+| q=low | **64** / <=80 | **15,350** / <300k | 12 | **8.81 ms** | 0 |
+
+`qa/handoff.md` was regenerated with those numbers. `LICENSES.md` remains accurate: no new external models, textures, fonts, or sounds were added. Status milestones were appended to `/workspace/ai-games-lab-build/team/runs/shader-008/r2/builder-status.md`.
+SESSION-REMOVED climbing-soccer
+EXIT 0

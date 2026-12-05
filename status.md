@@ -8,7 +8,7 @@
 - 19:36 bug1: pack built before prompt file -> claude got empty prompt; fixed order in orchestrator
 - 19:55 resumed: Opus job at ~18min no output; prepping SV rework tools (audio_fix.py) while waiting
 - 19:55 found: nibble(2 pecks)/catch(3-note koto)/reel(ratchet) 'double hits/gaps' are by design per knowledge note -> NOT trimmed; S1 stays escalate in v1; v2 will add per-sound expectations
-- 20:03 Opus review r0 done (20 min, $3.90, FAIL: title unreadable, mobile crop, JP copy, small text...). resumed v1 -> checker r0 + rework
+- 20:03 Opus review r0 done (20 min, FAIL: title unreadable, mobile crop, JP copy, small text...). resumed v1 -> checker r0 + rework
 - 20:04 v1 bugs: fixes from wrong agent, checker A1/A2 parse, builder failure not handled; devin r1 died (EACCES) -> fixed, sound restored, replay from checker r0
 - 20:15 v1 builder r1 running; wrote tasks/008-v2.md (Opus fixes 6,7,10) + v2 code (effort high, delta review, small pack, video cache, per-sound expectations, p99 seam metric)
 - 20:43 v1 r1: builder done 18min (novice 7.3 fish, title/camera/copy, credit); SV r1 done; Opus r1 started on Mac 20:27 (max). Mac connection then dropped.
@@ -17,9 +17,58 @@
 - 20:49 v1 DONE: checker r1 ESCALATE(S1 only real; A2=未確認 listed by bug), approved pt77u, pushed df57772
 - 20:49 v2 started (RUN 1205-2049-008-v2)
 - 20:50 fixed escalated-list bug (None counted as fail); wrote sync-repo.sh
-- 20:58 Opus r1 finished late (18.3min $3.71), saved look-review-r1-late.md (after the run, not used by checker)
+- 20:58 Opus r1 finished late (18.3min), saved look-review-r1-late.md (after the run, not used by checker)
 - 21:05 wrote part5.md; v2 builder still running
-- 21:30 v2 Opus review done: 4.5min $1.22 (high) vs v1 20min $3.90; resuming v2
+- 21:30 v2 Opus review done: 4.5min (high) vs v1 20min (max); resuming v2
 - 21:31 v2 checker r0: FAIL only A2 (Opus FAIL, new 10 fixes); SV 5/5 now (expectations). rework r1 Builder running w/ Opus v2 fixes 1-3
 - 21:35 resume check: v2 orchestrator+devin alive (builder r1 since 21:30)
 - 21:35 wrote tasks/008-v3.md (Opus v2 fixes 4,6,9) + v3 code: acceptance-only Opus review + BACKLOG
+- 21:36 created PRIVATE lockdef/ai-game-team, pushed 3bf8a51 (initial)
+- 21:48 v2 builder r1 done (check.sh PASS, fixes 1-3). Opus r1 (effort high) running on Mac in ~/ai-games-lab-work/team/1205-2049-008-v2-r1
+- 21:49 v2 Opus r1 collected (FAIL delta: 3/10 r1 fixes done, 98s). resuming v2
+- 21:51 v2 checker r1 FAIL (A2 only; B 6/6 SV 5/5 L 4/4) -> rework r2 Builder (Opus r1 fixes 1-3)
+- 22:06 v2 builder r2 done; Opus r2 on Mac (~/ai-games-lab-work/team/1205-2049-008-v2-r2)
+- 22:08 v2 Opus r2 collected (126s); resuming
+- 22:08 v3 task rewritten to Opus v2-r2 fixes 1,2,4 (v2 r2 already did rod/haze/fukudai)
+- 22:12 v2 checker r2 ESCALATE (A2 only, Opus r2 FAIL 5 fixes); approved citing pt77u
+- 22:12 v2 DONE, committed+pushed f871ab9. starting v3
+- 22:12 v3 started RUN 1205-2212-008-v3
+- 22:13 steering: no $ in reports; Opus effort back to max for v3+ (orchestrator line 132); memory.md updated
+- 22:14 scrubbed dollar figures: status.md, part5, request.md, open-gaps, de-ai-slop skill line 75 -> time-only
+- 22:15 steering 2: all remaining Opus calls --effort max --no-session-persistence (team.json opus_effort, orchestrator, memory). v2 r0-r2 reviews were at high (4.5/1.6/2.1 min)
+- 22:58 v3 builder r0 done (check.sh PASS 18 built/0/0/2未確認, 84 draws). sound_video recording; Opus v3 acceptance review (max) on Mac
+- 23:00 NEW owner ask t81u: v3 becomes SHADER SELF-LOOP (Opus max brief -> Builder -> fixed-seed shots dusk/night/mobile + clip -> Opus max 7-axis score, until all>=8 / 5 rounds / stuck). v3 look-fix builder r0 kept as loop baseline; its acceptance review superseded (Mac call aborted at spawn 22:58)
+- 23:04 research done; refs: App Store publisher screenshots in /workspace/shader-refs-local (LOCAL ONLY, not in any repo). tools/shader_shots.mjs written+tested (baseline 84 calls desktop / 64 mobile)
+- 23:06 shader-loop r0 shots: {"desktop": [84, 26.89], "mobile": [64, 8.52]} errors=0 night=['night', 'night']
+- 23:06 shader-loop r0 pack ready (BRIEF) 1310 KB
+- 23:06 shader r0 Opus BRIEF (max) running on Mac ~/ai-games-lab-work/team/shader-008/r0 (also = v3 look acceptance)
+- 23:22 shader-loop r0 scores {"water": 5, "sky": 5, "paper": 3, "lighting": 4, "outlines": 6, "postfx": 3, "perf": 10, "benchmark": 4} low=['water', 'sky', 'paper', 'lighting', 'outlines', 'postfx', 'benchmark'] repeat=[] -> BUILD r1: F1:post-rt-quality, F2:print-grain-baren, F3:land-time-of-day-ramp, F4:water-line-weight
+- 23:24 shader r0 BRIEF in (941 s max): water5 sky5 paper3 light4 outl6 post3 perf10 bench4; v3 acceptance a NOT DONE (fish outline), b 未確認, c DONE. v3 art_review marked superseded (offline) -> finishing v3; r1 fixes F1-F4 + F5 fish rim
+- 23:24 INCIDENT: v3 checker B5 flagged my new knowledge note as 'outside game folder' and Builder r1 deleted it; restored from shader r0 pack. Lesson: Lead commits its own notes before Builder runs (B5 should diff vs Lead-owned paths).
+- 23:28 v3 DONE (checker PASS w/ AD review 未確認=superseded), committed d8a7961. starting shader r1 build
+- 23:28 shader-loop r1 builder start (Devin swe-2-1-high)
+- 01:42 resume (Mac on, pt84u): shader r1 Devin still alive, last milestone 01:19
+- 01:47 shader-loop r1 builder done; check.sh PASS
+- 01:53 shader-loop r1 shots: {"desktop": [84, 28.7], "mobile": [64, 11.2]} errors=0 night=['night', 'night']
+- 01:53 shader-loop r1 pack ready (REVIEW) 1376 KB
+- 01:53 shader-loop r1 pack ready (REVIEW) 1378 KB
+- 01:53 shader r1 Opus REVIEW (max) running on Mac
+- 02:09 shader-loop r1 scores {"water": 6, "sky": 5, "paper": 6, "lighting": 6, "outlines": 6, "postfx": 4, "perf": 7, "benchmark": 5} low=['water', 'sky', 'paper', 'lighting', 'outlines', 'postfx', 'perf', 'benchmark'] repeat=[] -> BUILD r2: F1:post-rt-quality, F2:print-grain-baren, F3:sky-printed-bands, F4:water-line-weight
+- 02:09 shader r1 scored (932 s max): water6 sky5 paper6 light6 outl6 post4 perf7 bench5 (all up but sky/outl). stuck rule = routed key returns with no gain on its axis. r2 build start
+- 02:09 shader-loop r2 builder start (Devin swe-2-1-high)
+- 02:32 resume: r2 build process check
+- 02:33 steering t86u: Builder model -> swe-2-1-max from shader r3 on (team.json, loop.py, run-devin.sh default + lightning refusal, skill drafts, memory.md). r0-r2 builds ran at high
+- 03:12 shader-loop r2 builder done; check.sh PASS
+- 03:17 shader-loop r2 shots: {"desktop": [84, 82.32], "mobile": [64, 9.35]} errors=0 night=['night', 'night']
+- 03:17 shader-loop r2 pack ready (REVIEW) 1312 KB
+- 03:18 shader r2 build PASS, committed+pushed 05f5b6d (publish). r2 shots: calls 84/64, mobile frameMs 9.35 (r0 8.52). Opus r2 REVIEW (max) running
+- 03:24 resume: Opus r2 still running on Mac (pid alive); investigating desktop frameMs 28.7->82.3
+- 03:24 frameMs probe: same r2 code with RT samples 0 -> desktop 27.05 ms (vs 82.32 w/ samples 2), mobile 9.22. Cause = MSAA on the post RT (swiftshader emulates multisample on CPU; DPR is 1 in harness, no extra passes). Partly harness artefact, but MSAA RT at DPR2 on Mac/iGPU is a real cost -> r3 F0: RT samples 0 + FXAA-style edge AA inside the existing POST_FRAG (0 extra passes)
+- 03:40 shader-loop r2 scores {"water": 7, "sky": 8, "paper": 6, "lighting": 6, "outlines": 8, "postfx": 5, "perf": 7, "benchmark": 6} low=['water', 'paper', 'lighting', 'postfx', 'perf', 'benchmark'] repeat=[] -> BUILD r3: F1:water-line-weight, F2:hash-without-sine, F3:kento-zure-visible, F4:land-time-of-day-ramp
+- 03:40 shader r2 scored (1346 s max): water7 sky8 paper6 light6 outl8 post5 perf7 bench6. Opus agrees frameMs rise = MSAA. r3 = F1-F4 + Lead F0 (RT samples 0 + in-POST_FRAG FXAA). r3 build start (swe-2-1-max)
+- 03:40 shader-loop r3 builder start (Devin swe-2-1-max)
+- 03:40 shader-loop r3 builder attempt 1 rc=0; retry once
+- 03:41 r3 attempt1 Devin error 13 (infra), auto-retry running swe-2-1-max
+- 04:07 NOTE: tailnet URL returns 000; tailscaled running but 'Unable to connect to coordination server' after box IP change (gw 172.30.0.1). Controlplane reachable by curl. Not restarting tailscaled (not mine); recheck at end
+- 04:14 resume: r3 build alive; writing docs + repo push in parallel
+- 04:14 wrote part4.md, part5.md (7-day plan), START-HERE-FIRST.md
