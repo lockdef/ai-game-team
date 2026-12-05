@@ -129,7 +129,7 @@ def mac_opus_request(r, mode):
     prompt = re.sub(r'^- Game dir:.*$', f'- Everything is in THIS folder ({mac}): screenshots ' + ', '.join(f for f in files if f.endswith('.jpg')) + '; game source ' + ', '.join(f for f in files if f.endswith(('.css', '.html', '.js'))) + '; method notes ' + ', '.join(f for f in files if f.endswith('.md') and not f.startswith('prompt')) + f'. Art style: {CFG["styles"].get(slug, "see README")}.', prompt, flags=re.M)
     prompt = re.sub(r'^- Method notes:.*$', '- There is no separate reference sheet: use the real artworks/games named in the method notes as references.', prompt, flags=re.M)
     open(r.p('art', f'prompt-{mode}.md'), 'w').write(prompt)
-    effort = 'max' if V(r) < 2 else 'high'
+    effort = CFG.get('opus_effort', 'max')  # always max (owner 2026-12-05); speed comes from delta review + small pack
     if V(r) >= 3 and mode == 'REVIEW':  # v3: acceptance review — judge only the task's look fixes; new ideas go to a backlog
         shutil.copy(r.st['task']['path'], r.p('art', 'task.md'))
         prompt = prompt.replace('- REVIEW: verdict PASS or FAIL, then at most 10 fixes, each: screenshot -> what is wrong -> exact change (file/function, number, hex).',
@@ -143,7 +143,7 @@ def mac_opus_request(r, mode):
     return f"""# HANDOFF art_{mode.lower()} (Mac, Opus) — Lead/Grok Bot runs this
 Mac machineId {CFG['mac_machine_id']}. If the Mac is offline: `touch {r.p('handoff', f'art_{mode.lower()}.offline')}` and re-run (node becomes 未確認).
 1. CopyFromBox {r.p('art', 'pack.tgz')} -> {mac}/pack.tgz
-2. Mac shell: `mkdir -p {mac} && cd {mac} && tar xzf pack.tgz && {CFG['claude_bin']} -p --no-session-persistence --model opus --effort {effort} --permission-mode default --allowedTools Read --output-format json "$(cat prompt-{mode}.md)" > look-{mode.lower()}.json 2>&1; echo EXIT $?` (run it in the foreground of a persistent Mac shell; a nohup child died once). Then `python3 -c "import json;d=json.load(open('look-{mode.lower()}.json'));print(d['total_cost_usd'],d['duration_ms']);open('look-{mode.lower()}.out.md','w').write(d['result'])"` and put cost/duration into handoff/art_{mode.lower()}.cost.txt
+2. Mac shell: `mkdir -p {mac} && cd {mac} && tar xzf pack.tgz && {CFG['claude_bin']} -p --no-session-persistence --model opus --effort {effort} --permission-mode default --allowedTools Read --output-format json "$(cat prompt-{mode}.md)" > look-{mode.lower()}.json 2>&1; echo EXIT $?` (run it in the foreground of a persistent Mac shell; a nohup child died once). Then `python3 -c "import json;d=json.load(open('look-{mode.lower()}.json'));print(round(d['duration_ms']/1000),'s');open('look-{mode.lower()}.out.md','w').write(d['result'])"` and put the wall time (and usage-limit headroom if shown) into handoff/art_{mode.lower()}.time.txt (no dollars: subscription)
 3. CopyToBox {mac}/look-{mode.lower()}.out.md -> {r.p('handoff', f'art_{mode.lower()}.response.md')}
 4. `{TEAM}/run.sh resume {r.rid}`
 """
@@ -164,9 +164,9 @@ def art_review(r):
     ev = sorted(glob.glob(os.path.join(r.game_dir, 'qa', 'evidence', 'run-*')))[-1]
     shots = [os.path.join(ev, f) for f in ['desktop-title.jpg', 'desktop-waiting.jpg', 'desktop-fight.jpg', 'desktop-dusk.jpg', 'desktop-result.jpg', 'mobile-title.jpg', 'mobile-result.jpg'] if os.path.exists(os.path.join(ev, f))]
     sh(['python3', f'{WF}/de-ai-slop-look-review/contact_sheet.py', r.p('art', 'contact.jpg'), '4'] + shots)
-    for s in (shots if V(r) < 2 else [x for x in shots if os.path.basename(x) in ('desktop-title.jpg', 'desktop-fight.jpg', 'mobile-title.jpg', 'desktop-dusk.jpg')]): shutil.copy(s, r.p('art'))
+    for s in (shots if V(r) < 2 else [x for x in shots if os.path.basename(x) in ('desktop-title.jpg', 'desktop-fight.jpg', 'mobile-title.jpg', 'desktop-dusk.jpg', 'mobile-result.jpg')]): shutil.copy(s, r.p('art'))
     for k in CFG['look_notes'].get(r.st['task']['game'], []): shutil.copy(os.path.join(REPO, k), r.p('art'))
-    for f in ['style.css', 'index.html', 'print-shader.js']:
+    for f in ['style.css', 'index.html', 'print-shader.js', 'main.js']:
         if os.path.exists(os.path.join(r.game_dir, f)): shutil.copy(os.path.join(r.game_dir, f), r.p('art'))
     prompt = mac_opus_request(r, 'REVIEW')  # writes art/prompt-REVIEW.md first, so it is inside the pack
     sh(f'tar czf pack.tgz --exclude=pack.tgz .', cwd=r.p('art'))

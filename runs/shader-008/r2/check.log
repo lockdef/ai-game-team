@@ -1,0 +1,12 @@
+playtest: 藍摺り夕釣り
+  ✓ 上手いbot: 平均8.1尾（7〜11）、夕マヅメ魚あり 7/14 seeds
+  ✓ 初心者bot: 平均7.3尾（5〜9）、0.45秒遅れ・竿あてなし
+  ✓ 無作為bot: 平均0.1尾、多くは0〜3尾（0,0,0,0,0,0,0,1,0,0,0,0,0,0）
+  ✓ ちょんちょんで合わせるbot: 空アワセ 平均29.9回、釣果は僅少
+  ✓ 時合限定: 夕マヅメ外のスズキ系 0件、窓内 8件（bite観測 217件）
+  ✓ 張り続ければ糸切れ、巻かなければバラシになる
+  ✓ 同じseedと入力で同じ状態、QA状態は実コアの局面
+playtest passed: 7 checks
+harness evidence: qa/evidence/run-2026-12-05T18-10-57-444Z
+verdicts built=19 missing=0 broken=0 未確認=2; perf high=84/48948/87.17ms low=64/15350/10.54ms
+ALL CHECKS PASSED

@@ -27,15 +27,20 @@
 - `prompts/`: 5つの役のプロンプトです。
 - `skills-draft/`: 同じ役をスキルとして書いたものです。
 - `tools/`: 録画（カットの継ぎ目を測るプローブつき）、音のQA、ループ継ぎ目のクロスフェードです。
+- `shader-loop/`: シェーダーの自己ループです（`loop.py shots|pack|ingest|build <round>`）。Opus（max）が前後のスクショを8軸で採点し、全軸8以上・5ラウンド・行き詰まりのどれかで止まります。
+- `tools/shader_shots.mjs`: 同じシード・同じカメラで、夕方・夜・ファイト・スマホを撮ります。性能の数字も取ります。
+- `START-HERE-FIRST.md`: 最初に読むページです。7日間プランも入っています。
 - `memory.md`: チームメモです。Lead が毎回、最初に読みます。
 - `parts/`: 設計の説明です（パート1〜5）。
 - `compare.md`: v1、v2、v3 の比較表です。
 
 ## 決まりごと
 
-- 実装には無料モデルだけを使います。`run-devin.sh` が、`devin models` で Free と表示されないモデルを拒否します。
+- 実装には無料モデルだけを使います。Builder は `swe-2-1-max` です。`*-lightning` は有料なので使いません。`run-devin.sh` が、`devin models` で Free と表示されないモデルを拒否します。
 - `-p` での実行では、セッション履歴を残しません。
-  - Claude Code は `claude -p --no-session-persistence` で実行します。
+  - Claude Code は `claude -p --no-session-persistence --model opus --effort max` で実行します。Opus はサブスクなので、金額ではなく時間を記録します。
   - Devin CLI には同じ機能のフラグがありません。そのため、実行が終わったら、そのとき作られたセッションを `devin rm --force` で消します。
 - 非公開のアセット（`/private-assets/` や Milfy のデータ）、秘密情報、APIキーは、このリポジトリに入れません。
 - 一般公開、新しい送り先、有料サービス、ルーティンの作成は、オーナーに確認してから行います。
+- 3Dモデルは、無料（CC0、またはクレジット付きの CC-BY）か自作のものだけを使います。何も買いません。
+- ベンチマークのスクショ（公式画像）は手元の参照用です。このリポジトリには入れません。

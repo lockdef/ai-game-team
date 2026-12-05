@@ -1,0 +1,62 @@
+{
+ "status": "done",
+ "start": "2026-12-05 23:22:37",
+ "log": "/workspace/ai-games-lab-build/team/runs/1205-2212-008-v3/builder-r1.log",
+ "end": "2026-12-05 23:23:32",
+ "sec": 54.5,
+ "input": {
+  "prompt": "/workspace/ai-games-lab-build/team/runs/1205-2212-008-v3/builder-prompt-r1.md",
+  "model": "swe-2-1-high"
+ },
+ "output": {
+  "log": "/workspace/ai-games-lab-build/team/runs/1205-2212-008-v3/builder-r1.log",
+  "exit": 0,
+  "changed": [
+   "games/004-depot-restore/blender/__pycache__/preview_sheet.cpython-313.pyc",
+   "games/008-aizuri-angler/README.md",
+   "games/008-aizuri-angler/game-core.js",
+   "games/008-aizuri-angler/index.html",
+   "games/008-aizuri-angler/main.js",
+   "games/008-aizuri-angler/qa/brief.md",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/desktop-bite.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/desktop-cast-aim.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/desktop-caught.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/desktop-dusk.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/desktop-fight.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/desktop-linebreak.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/desktop-nibble.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/desktop-result.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/desktop-title.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/desktop-waiting.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/evidence.json",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/mobile-bite.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/mobile-cast-aim.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/mobile-caught.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/mobile-dusk.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/mobile-fight.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/mobile-linebreak.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/mobile-nibble.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/mobile-result.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/mobile-title.jpg",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/mobile-waiting.jpg",
+   "games/008-aizuri-angler/qa/handoff.md",
+   "games/008-aizuri-angler/qa/harness.mjs",
+   "games/008-aizuri-angler/style.css",
+   "games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-56-52-219Z/"
+  ]
+ },
+ "history": [
+  {
+   "status": "done",
+   "at": "2026-12-05 22:56:51",
+   "round": 0,
+   "sec": 2664.7
+  },
+  {
+   "status": "done",
+   "at": "2026-12-05 23:23:32",
+   "round": 1,
+   "sec": 54.5
+  }
+ ]
+}

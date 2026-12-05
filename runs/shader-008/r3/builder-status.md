@@ -1,0 +1,1 @@
+- r3 recon complete: benchmark/style/QA brief/handoff and r2 review read; current shaders, night state, post MSAA tuner, and perf harness inspected.

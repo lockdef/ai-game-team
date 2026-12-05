@@ -1,0 +1,20 @@
+Implemented the scoped v3 improvements in `/workspace/ai-games-lab/games/008-aizuri-angler/`.
+
+Changes:
+- Fish shadows: flat `#1d3557`, outlined with `addOutline(..., 1.0)`, hidden on title. [main.js](file:///workspace/ai-games-lab/games/008-aizuri-angler/main.js)
+- Mobile result typography and exact aim hint copy updated. [style.css](file:///workspace/ai-games-lab/games/008-aizuri-angler/style.css) [index.html](file:///workspace/ai-games-lab/games/008-aizuri-angler/index.html)
+- Fuji rebuilt as a concave curved silhouette: 38° top quarter easing to 15° base, snowcap 20% in `#efe6d2`.
+- Added QA rows R18–R20 and automated evidence checks. [brief.md](file:///workspace/ai-games-lab/games/008-aizuri-angler/qa/brief.md) [harness.mjs](file:///workspace/ai-games-lab/games/008-aizuri-angler/qa/harness.mjs)
+- README v3 notes/sources and performance numbers updated. [README.md](file:///workspace/ai-games-lab/games/008-aizuri-angler/README.md)
+
+Verification:
+- `./check.sh`: **ALL CHECKS PASSED** 3 consecutive times
+- Latest run: `run-2026-12-05T13-54-39-551Z`
+- Verdicts: **18 built, 0 missing, 0 broken, 2 未確認**
+- Perf over 120 fight frames: **84 draw calls**, **48,948 triangles**, 13 programs
+- 0 console errors; no text overflow/overlap at 1280×720 or 390×844
+- Evidence JPEGs reviewed for desktop/mobile title, fight, and result
+
+Latest handoff: [handoff.md](file:///workspace/ai-games-lab/games/008-aizuri-angler/qa/handoff.md)
+SESSION-REMOVED morning-seat
+EXIT 0

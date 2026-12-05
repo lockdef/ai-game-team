@@ -1,0 +1,57 @@
+Done.
+
+### Changes by fix
+
+- **F1 — postfx**
+  - `createPaperPost` RT now uses `samples: 4` and `THREE.SRGBColorSpace`; depth/stencil resolve is disabled as unused.
+  - Renderer canvas MSAA is now only enabled for `q=low`.
+  - Implemented the perf guard adaptively: q=high starts at 4 samples, falls back to 2, then disables MSAA only if the software rasterizer is still far over budget. This last step was necessary: even stable 2-sample MSAA measured around 90 ms in SwiftShader. Final harness measurement reports `postSamples=0` after fallback; hardware that stays within budget keeps MSAA.
+  - [print-shader.js](file:///workspace/ai-games-lab/games/008-aizuri-angler/print-shader.js) [main.js](file:///workspace/ai-games-lab/games/008-aizuri-angler/main.js)
+
+- **F2 — print grain**
+  - Added shared `PRINT_GRAIN` GLSL with baren mottle and warped woodgrain.
+  - Applied as the final pigment operation in water, sky, land, and bokashi shaders.
+  - Existing post-process fibre remains.
+  - Mobile measured under the guard, so the 28 px octave was not removed.
+
+- **F3 — dusk/night pigment lighting**
+  - Added `uDusk`, `uNight`, `uNightAmt` to bokashi and vertical land materials.
+  - Added `printLitMaterials` and `setPrintLight(dusk, night)`, driven from `updateWorld`.
+  - `boatWood` uses `nightAmt: 0.5`; lantern uses `nightAmt: 0.0`.
+  - Night QA verifies `night=0.895` and visible night marks at 18:52.
+
+- **F4 — water**
+  - Added the visible-window `vis` mapping and used it for row spacing, crest rows, amplitude, crest fade, and light/dark water masks.
+  - Colour ramp and horizon band remain on `depthT`.
+  - Added tapered carved stroke widths, shorter crest dashes, and the new crest segment threshold.
+
+- **F5 — fish-shadow outlines**
+  - Added flat inverted-hull mode using screen-space radial extrusion from projected centres.
+  - Body centre `(0,0,0)`, tail centre `(-1.19,0,0)`, width remains `1.0`, `-sumiline` naming preserved.
+  - Flat outline hulls now disable depth test/write so the rim is not swallowed by the water surface.
+
+### QA / required support files
+
+- `night` was already present in `game-core.js`; it is now captured by the harness and reported as **R21**.
+- `qa/handoff.md` regenerated with q=high and q=low numbers: [handoff.md](file:///workspace/ai-games-lab/games/008-aizuri-angler/qa/handoff.md)
+- Added asset/source inventory: [LICENSES.md](file:///workspace/ai-games-lab/games/008-aizuri-angler/LICENSES.md)
+- Appended milestone lines to `/workspace/ai-games-lab-build/team/runs/shader-008/r1/builder-status.md`.
+
+### Verification
+
+`./check.sh` ended with:
+
+```text
+ALL CHECKS PASSED
+```
+
+Performance from the passing harness run:
+
+| tier | draw calls | triangles | programs | SwiftShader frameMs |
+|---|---:|---:|---:|---:|
+| q=high | 84 | 48,948 | 13 | 25.92 |
+| q=low | 64 | 15,350 | 12 | 9.69 |
+
+QA totals: **19 built, 0 missing, 0 broken, 2 未確認**.
+SESSION-REMOVED ablaze-munchkin
+EXIT 0

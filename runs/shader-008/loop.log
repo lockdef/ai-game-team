@@ -1,0 +1,16 @@
+- 23:06 shader-loop r0 shots: {"desktop": [84, 26.89], "mobile": [64, 8.52]} errors=0 night=['night', 'night']
+- 23:06 shader-loop r0 pack ready (BRIEF) 1310 KB
+- 23:22 shader-loop r0 scores {"water": 5, "sky": 5, "paper": 3, "lighting": 4, "outlines": 6, "postfx": 3, "perf": 10, "benchmark": 4} low=['water', 'sky', 'paper', 'lighting', 'outlines', 'postfx', 'benchmark'] repeat=[] -> BUILD r1: F1:post-rt-quality, F2:print-grain-baren, F3:land-time-of-day-ramp, F4:water-line-weight
+- 23:28 shader-loop r1 builder start (Devin swe-2-1-high)
+- 01:47 shader-loop r1 builder done; check.sh PASS
+- 01:53 shader-loop r1 shots: {"desktop": [84, 28.7], "mobile": [64, 11.2]} errors=0 night=['night', 'night']
+- 01:53 shader-loop r1 pack ready (REVIEW) 1376 KB
+- 01:53 shader-loop r1 pack ready (REVIEW) 1378 KB
+- 02:09 shader-loop r1 scores {"water": 6, "sky": 5, "paper": 6, "lighting": 6, "outlines": 6, "postfx": 4, "perf": 7, "benchmark": 5} low=['water', 'sky', 'paper', 'lighting', 'outlines', 'postfx', 'perf', 'benchmark'] repeat=[] -> BUILD r2: F1:post-rt-quality, F2:print-grain-baren, F3:sky-printed-bands, F4:water-line-weight
+- 02:09 shader-loop r2 builder start (Devin swe-2-1-high)
+- 03:12 shader-loop r2 builder done; check.sh PASS
+- 03:17 shader-loop r2 shots: {"desktop": [84, 82.32], "mobile": [64, 9.35]} errors=0 night=['night', 'night']
+- 03:17 shader-loop r2 pack ready (REVIEW) 1312 KB
+- 03:40 shader-loop r2 scores {"water": 7, "sky": 8, "paper": 6, "lighting": 6, "outlines": 8, "postfx": 5, "perf": 7, "benchmark": 6} low=['water', 'paper', 'lighting', 'postfx', 'perf', 'benchmark'] repeat=[] -> BUILD r3: F1:water-line-weight, F2:hash-without-sine, F3:kento-zure-visible, F4:land-time-of-day-ramp
+- 03:40 shader-loop r3 builder start (Devin swe-2-1-max)
+- 03:40 shader-loop r3 builder attempt 1 rc=0; retry once

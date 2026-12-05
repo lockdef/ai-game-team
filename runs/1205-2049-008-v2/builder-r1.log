@@ -1,0 +1,22 @@
+Done: `/workspace/ai-games-lab/games/008-aizuri-angler/`
+
+- Applied only rework fixes 1–3:
+  - compact title strip; catchcopy/time note removed; time moved to あそびかた
+  - cue restyled as sumi + small beni misregistration; Yuji Syuku resubset now covers `掛かった！`
+  - button/touch offset shadows removed
+- Updated [handoff.md](file:///workspace/ai-games-lab/games/008-aizuri-angler/qa/handoff.md)
+- Appended milestones to `/workspace/ai-games-lab-build/team/runs/1205-2049-008-v2/008-status.md`
+
+Checks:
+- `./check.sh`: **ALL CHECKS PASSED**, 3 consecutive runs
+- Verdicts: **15 built / 0 missing / 0 broken / 2 未確認**
+- Console errors: **0**
+- Layout failures at 1280×720 and 390×844: **0**
+- Input: desktop keyboard and mobile touch both passed
+- Sound decode: **13/13**
+- Perf over 120 fight frames: **92 draw calls / 48,880 triangles / 13 programs**
+- Bots: competent avg **8.1 fish**, novice avg **7.3 fish**
+
+Latest evidence: `qa/evidence/run-2026-12-05T12-39-20-820Z`; reviewed desktop/mobile title, fight, and result images.
+SESSION-REMOVED talented-chestnut
+EXIT 0

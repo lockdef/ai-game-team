@@ -1,0 +1,36 @@
+I’ll inspect the rework instructions, current game files, and QA templates first, then make only the three requested Art Director fixes and run the project checks.
+
+The r1 review is unambiguous: this round is limited to the vertical subtitle box, sky top band/haze constants, and rod rendering. I’m reading the surrounding scene code now so the rod change preserves the existing animation and line attachment.
+
+The three edits are in place. I’m running the full deterministic playtest and browser evidence harness now; after it passes I’ll inspect the new title/fight/dusk screenshots themselves rather than relying only on numeric checks.
+
+All three consecutive `check.sh` runs have passed, and the final evidence shows zero layout violations and zero browser errors. I’m only updating the existing documentation/performance numbers now, then I’ll append the required status milestones.
+
+Done: `/workspace/ai-games-lab/games/008-aizuri-angler`
+
+Applied only Art Director r1 fixes 1–3:
+
+1. Vertical subtitle box: 「湾内夕景」, no `<br>`, `vertical-rl`, desktop 46×78/19px, mobile 40×66/16px. [style.css:48-48](file:///workspace/ai-games-lab/games/008-aizuri-angler/style.css) [index.html:39-39](file:///workspace/ai-games-lab/games/008-aizuri-angler/index.html)
+2. Sky constants updated exactly: `topBand`, all haze softness values `0.005`, `kasumiPaper * 0.9`. [print-shader.js:321-331](file:///workspace/ai-games-lab/games/008-aizuri-angler/print-shader.js)
+3. Rod is now flat sumi `#1e1f26`, no bokashi, tapered 4px-looking butt to 1.5px-looking tip, with no outline hull. [main.js:507-514](file:///workspace/ai-games-lab/games/008-aizuri-angler/main.js)
+
+Validation:
+
+- `./check.sh`: **ALL CHECKS PASSED** in 3 consecutive runs.
+- Latest evidence: `run-2026-12-05T12-55-53-311Z`
+- Verdicts: **15 built / 0 missing / 0 broken / 2 未確認**
+- Console errors: **0**
+- Text outside viewport/overlap at 1280×720 and 390×844: **0**
+- Perf over 120 fight frames: **81 draw calls / 48,576 triangles**; budgets were `<120` and `<300k`
+- Bots: competent avg **8.1 fish**, novice avg **7.3 fish**, random avg **0.1 fish**
+- Reviewed final desktop/mobile title, fight, dusk, and result JPEGs manually.
+
+Updated:
+
+- QA handoff with current evidence and perf: [handoff.md](file:///workspace/ai-games-lab/games/008-aizuri-angler/qa/handoff.md)
+- README sources and latest performance numbers: [README.md](file:///workspace/ai-games-lab/games/008-aizuri-angler/README.md)
+- Required milestone lines appended to `008-status.md`
+
+No git/gh, npm, CDN, shared files, private assets, or other games were touched.
+SESSION-REMOVED foggy-puppy
+EXIT 0

@@ -17,5 +17,5 @@ Command (from `runs/<id>/handoff/art_review*.request.md`):
 Uses: de-ai-slop-look-review, art-style-research-to-threejs.
 
 ## Known gaps
-- Opus cost per call is not logged yet.
+- Log Opus wall time per call (duration_ms) and usage-limit headroom, not dollars: it is on a subscription.
 - Opus sees still frames only, not motion.

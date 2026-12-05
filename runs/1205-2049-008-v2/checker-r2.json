@@ -1,0 +1,156 @@
+{
+ "game": "008",
+ "round": 2,
+ "agents": {
+  "Builder": {
+   "score": "6/6",
+   "items": [
+    {
+     "id": "B1",
+     "pass": true,
+     "evidence": "handoff missing=0 broken=0 R17=built",
+     "fix": ""
+    },
+    {
+     "id": "B2",
+     "pass": true,
+     "evidence": "/workspace/ai-games-lab/games/008-aizuri-angler/qa/evidence/run-2026-12-05T13-05-42-273Z/evidence.json layout_fail=0 errors=0",
+     "fix": ""
+    },
+    {
+     "id": "B3",
+     "pass": true,
+     "evidence": "playtest-report novice avg=7.285714285714286 competent avg=8.1 (random bot is not a novice)",
+     "fix": ""
+    },
+    {
+     "id": "B4",
+     "pass": true,
+     "evidence": "handoff draw calls: 81 / budget < 120",
+     "fix": ""
+    },
+    {
+     "id": "B5",
+     "pass": true,
+     "evidence": "git changes outside games/008-aizuri-angler: []",
+     "fix": ""
+    },
+    {
+     "id": "B6",
+     "pass": true,
+     "evidence": "qa/human-check.md questions=3",
+     "fix": ""
+    }
+   ]
+  },
+  "ArtDirector": {
+   "score": "4/5",
+   "items": [
+    {
+     "id": "A1",
+     "pass": true,
+     "evidence": "style.css families=['Shippori Mincho B1', 'Yuji Syuku', 'Zen Antique']",
+     "fix": ""
+    },
+    {
+     "id": "A3",
+     "pass": true,
+     "evidence": "glow grep hits=0 []",
+     "fix": ""
+    },
+    {
+     "id": "A4",
+     "pass": true,
+     "evidence": "smallest css font-size=12.0px",
+     "fix": ""
+    },
+    {
+     "id": "A2",
+     "pass": false,
+     "evidence": "look-review verdict=FAIL fixes=5",
+     "fix": "apply Art Director fixes 1-3 exactly as written in /workspace/ai-games-lab-build/team/runs/1205-2049-008-v2/look-review-r2.md (1. title / fight / dusk / mobile-title | 2. mobile-result and aim hint | 3. desktop-fight)",
+     "repeat": true
+    },
+    {
+     "id": "A5",
+     "pass": true,
+     "evidence": "review fixes=5 (<=10)",
+     "fix": ""
+    }
+   ]
+  },
+  "SoundVideo": {
+   "score": "5/5",
+   "items": [
+    {
+     "id": "S1",
+     "pass": true,
+     "evidence": "sound-qa oneshot hits!=1: []; loop gaps>50ms: []",
+     "fix": ""
+    },
+    {
+     "id": "S2",
+     "pass": true,
+     "evidence": "bgm -16.29 LUFS (target -16.0); seam clicks: []",
+     "fix": ""
+    },
+    {
+     "id": "S3",
+     "pass": true,
+     "evidence": "play.mp4 audio=True fps=[30.0] dur=73.5s",
+     "fix": ""
+    },
+    {
+     "id": "S4",
+     "pass": true,
+     "evidence": "seams.json cuts=13 stale ripples at cut frames=0",
+     "fix": ""
+    },
+    {
+     "id": "S5",
+     "pass": true,
+     "evidence": "\"Stability AI\" in README=True index.html=True",
+     "fix": ""
+    }
+   ]
+  },
+  "Lead": {
+   "score": "4/4",
+   "items": [
+    {
+     "id": "L1",
+     "pass": true,
+     "evidence": "memory read 2026-12-05 20:49:43 sha1=48a6f28692",
+     "fix": ""
+    },
+    {
+     "id": "L2",
+     "pass": true,
+     "evidence": "gaps chosen=3",
+     "fix": ""
+    },
+    {
+     "id": "L3",
+     "pass": true,
+     "evidence": "round=2",
+     "fix": ""
+    },
+    {
+     "id": "L4",
+     "pass": true,
+     "evidence": "team/kpi.jsonl exists",
+     "fix": ""
+    }
+   ]
+  }
+ },
+ "unverified": [
+  "釣りの手触り・楽しさ（人が遊ぶまで）",
+  "音の聞こえ方（人の耳）"
+ ],
+ "escalated": [
+  "A2"
+ ],
+ "route": [],
+ "verdict": "ESCALATE"
+}

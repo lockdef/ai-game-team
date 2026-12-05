@@ -2,3 +2,15 @@ $ python3 /workspace/ai-games-lab-build/team/checker.py /workspace/ai-games-lab-
 FAIL {'Builder': '6/6', 'ArtDirector': '4/5', 'SoundVideo': '5/5', 'Lead': '4/4'} route [{'to': 'Builder', 'fix_ids': ['A2']}] esc []
 
 [rc=0 0s]
+$ python3 /workspace/ai-games-lab-build/team/checker.py /workspace/ai-games-lab-build/team/runs/1205-2049-008-v2 1
+FAIL {'Builder': '6/6', 'ArtDirector': '4/5', 'SoundVideo': '5/5', 'Lead': '4/4'} route [{'to': 'Builder', 'fix_ids': ['A2']}] esc []
+
+[rc=0 0s]
+$ python3 /workspace/ai-games-lab-build/team/checker.py /workspace/ai-games-lab-build/team/runs/1205-2049-008-v2 2
+ESCALATE {'Builder': '6/6', 'ArtDirector': '4/5', 'SoundVideo': '5/5', 'Lead': '4/4'} route [] esc ['A2']
+
+[rc=0 0s]
+$ python3 /workspace/ai-games-lab-build/team/checker.py /workspace/ai-games-lab-build/team/runs/1205-2049-008-v2 2
+ESCALATE {'Builder': '6/6', 'ArtDirector': '4/5', 'SoundVideo': '5/5', 'Lead': '4/4'} route [] esc ['A2']
+
+[rc=0 0s]

@@ -1,0 +1,24 @@
+{
+ "status": "done",
+ "end": "2026-12-05 23:23:57",
+ "sec": 25.4,
+ "output": {
+  "pass": true,
+  "rc": 0,
+  "tail": "playtest: 藍摺り夕釣り\n  ✓ 上手いbot: 平均8.1尾（7〜11）、夕マヅメ魚あり 7/14 seeds\n  ✓ 初心者bot: 平均7.3尾（5〜9）、0.45秒遅れ・竿あてなし\n  ✓ 無作為bot: 平均0.1尾、多くは0〜3尾（0,0,0,0,0,0,0,1,0,0,0,0,0,0）\n  ✓ ちょんちょんで合わせるbot: 空アワセ 平均29.9回、釣果は僅少\n  ✓ 時合限定: 夕マヅメ外のスズキ系 0件、窓内 8件（bite観測 217件）\n  ✓ 張り続ければ糸切れ、巻かなければバラシになる\n  ✓ 同じseedと入力で同じ状態、QA状態は実コアの局面\nplaytest passed: 7 checks\nharness evidence: qa/evidence/run-2026-12-05T14-23-33-013Z\nverdicts built=18 missing=0 broken=0 未確認=2; perf calls=84 tris=48948\nALL CHECKS PASSED\n"
+ },
+ "history": [
+  {
+   "status": "done",
+   "at": "2026-12-05 22:57:18",
+   "round": 0,
+   "sec": 26.9
+  },
+  {
+   "status": "done",
+   "at": "2026-12-05 23:23:57",
+   "round": 1,
+   "sec": 25.4
+  }
+ ]
+}

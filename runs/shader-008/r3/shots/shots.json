@@ -1,0 +1,55 @@
+{
+ "shots": [
+  {
+   "file": "desktop-title.jpg",
+   "state": "title",
+   "requested": "title"
+  },
+  {
+   "file": "desktop-dusk.jpg",
+   "state": "dusk",
+   "requested": "dusk"
+  },
+  {
+   "file": "desktop-night.jpg",
+   "state": "night",
+   "requested": "night"
+  },
+  {
+   "file": "desktop-fight.jpg",
+   "state": "fight",
+   "requested": "fight"
+  },
+  {
+   "file": "mobile-dusk.jpg",
+   "state": "dusk",
+   "requested": "dusk"
+  },
+  {
+   "file": "mobile-night.jpg",
+   "state": "night",
+   "requested": "night"
+  }
+ ],
+ "perf": {
+  "desktop": {
+   "calls": 84,
+   "triangles": 48948,
+   "programs": 13,
+   "frameMs": 39.29,
+   "postSamples": 0,
+   "wall120ms": 10947,
+   "note": "swiftshader CPU raster: frameMs is relative only"
+  },
+  "mobile": {
+   "calls": 60,
+   "triangles": 15284,
+   "programs": 11,
+   "frameMs": 12.63,
+   "postSamples": 0,
+   "wall120ms": 3333,
+   "note": "swiftshader CPU raster: frameMs is relative only"
+  }
+ },
+ "errors": []
+}

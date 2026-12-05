@@ -1,0 +1,12 @@
+- 2026-12-05 22:12:27 [1205-2212-008-v3] fan-out: art_brief || builder
+- 2026-12-05 22:57:18 [1205-2212-008-v3] fan-out: sound_video || art_review
+- 2026-12-05 23:02:11 [1205-2212-008-v3] join waits for art_review handoff
+- 2026-12-05 23:22:37 [1205-2212-008-v3] join -> checker
+- 2026-12-05 23:22:37 [1205-2212-008-v3] rework round 1: [{'to': 'Builder', 'fix_ids': ['B5']}]
+- 2026-12-05 23:23:57 [1205-2212-008-v3] fan-out: sound_video || art_review
+- 2026-12-05 23:27:52 [1205-2212-008-v3] join waits for art_review handoff
+- 2026-12-05 23:27:59 [1205-2212-008-v3] join -> checker
+- 2026-12-05 23:27:59 [1205-2212-008-v3] approval gate: waiting
+- 2026-12-05 23:28:04 [1205-2212-008-v3] approved: {'by': 'owner pt77u: 聞かないで全部進めて (look fixes; Opus acceptance superseded by shader-loop r0: a NOT DONE->shader r1 F5, b 未確認, c DONE)', 'at': '2026-12-05 23:28:04'}
+- 2026-12-05 23:28:04 [1205-2212-008-v3] join -> checker
+- 2026-12-05 23:28:09 [1205-2212-008-v3] DONE

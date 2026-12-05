@@ -1,15 +1,15 @@
 {
  "status": "done",
- "end": "2026-12-05 21:24:41",
- "sec": 240.3,
+ "end": "2026-12-05 22:09:39",
+ "sec": 212.0,
  "input": {
-  "game_hash": "03e0d8b7126729fa"
+  "game_hash": "6a8a4fb95b73d3ce"
  },
  "output": {
-  "sound_qa": "/workspace/ai-games-lab-build/team/runs/1205-2049-008-v2/sound-qa-r0.json",
-  "video_cache": "miss 03e0d8b7126729fa",
-  "video": "/workspace/ai-games-lab-build/team/runs/1205-2049-008-v2/video-r0/play.mp4",
-  "seams": "/workspace/ai-games-lab-build/team/runs/1205-2049-008-v2/video-r0/seams.json",
+  "sound_qa": "/workspace/ai-games-lab-build/team/runs/1205-2049-008-v2/sound-qa-r2.json",
+  "video_cache": "miss 6a8a4fb95b73d3ce",
+  "video": "/workspace/ai-games-lab-build/team/runs/1205-2049-008-v2/video-r2/play.mp4",
+  "seams": "/workspace/ai-games-lab-build/team/runs/1205-2049-008-v2/video-r2/seams.json",
   "ffprobe": {
    "programs": [],
    "stream_groups": [],
@@ -37,6 +37,18 @@
    "at": "2026-12-05 21:24:41",
    "round": 0,
    "sec": 240.3
+  },
+  {
+   "status": "done",
+   "at": "2026-12-05 21:49:30",
+   "round": 1,
+   "sec": 221.5
+  },
+  {
+   "status": "done",
+   "at": "2026-12-05 22:09:39",
+   "round": 2,
+   "sec": 212.0
   }
  ]
 }

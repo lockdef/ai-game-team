@@ -1,0 +1,9 @@
+Rework R1 / B5 complete.
+
+- Removed out-of-game file: `/workspace/ai-games-lab/knowledge/visual/shader-finish-benchmarks.md`
+- No game files changed.
+- Milestone appended to [008-status.md](file:///workspace/ai-games-lab-build/team/runs/1205-2212-008-v3/008-status.md)
+- Existing game check result: `ALL CHECKS PASSED` 3/3
+- Verdict counts remain: 18 built, 0 missing, 0 broken, 2 未確認
+SESSION-REMOVED pineapple-thrush
+EXIT 0
