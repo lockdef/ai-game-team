@@ -10,3 +10,6 @@
 - Recent owner fix asks: SE sounded AI-slop (007 v5); drift too hard (007 v5); fonts/copy/rainbow (007 v2).
 - Open gaps: SE chosen by waveform not ear; ripple left at video cuts; v5 drift not played by a person.
 - Opus is on a subscription: report time and usage-limit headroom, never dollars; keep --effort max (owner 2026-12-05).
+- Devin SWE-2.1 (swe-2-1-max) stays Free after 2026-12-08 on the owner's Devin Teams plan (t87u); just check `devin models` still says Free.
+- Weekly review routine already exists: every Sunday 21:00 JST (first run Sun 2026-12-06). Do not ask to create it.
+- Tailscale was restarted 2026-12-06 06:20 JST; box cannot curl its own tailnet name (userspace mode) - that is not an outage.
