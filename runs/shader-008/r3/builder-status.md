@@ -1,1 +1,3 @@
 - r3 recon complete: benchmark/style/QA brief/handoff and r2 review read; current shaders, night state, post MSAA tuner, and perf harness inspected.
+- r3 implementation milestone: F1 curved near crests, F2 sin-free hashes, F3 visible kento/paper finish, F4 dusk/moon water lighting, and F0 zero-sample post plus in-pass edge AA are in place; shader_shots pass at desktop 25.52 ms/mobile 8.86 ms before full QA.
+- r3 verification complete: visual shots reviewed for crests, moon path, beni registration, washi finish, and edge AA; ./check.sh ended with ALL CHECKS PASSED (harness q=high 84 calls/48948 triangles/29.11 ms, q=low 64 calls/15350 triangles/8.55 ms).

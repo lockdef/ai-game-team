@@ -36,18 +36,18 @@
    "calls": 84,
    "triangles": 48948,
    "programs": 13,
-   "frameMs": 39.29,
+   "frameMs": 28.01,
    "postSamples": 0,
-   "wall120ms": 10947,
+   "wall120ms": 8604,
    "note": "swiftshader CPU raster: frameMs is relative only"
   },
   "mobile": {
-   "calls": 60,
-   "triangles": 15284,
+   "calls": 64,
+   "triangles": 15350,
    "programs": 11,
-   "frameMs": 12.63,
+   "frameMs": 8.31,
    "postSamples": 0,
-   "wall120ms": 3333,
+   "wall120ms": 2391,
    "note": "swiftshader CPU raster: frameMs is relative only"
   }
  },

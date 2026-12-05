@@ -72,3 +72,14 @@
 - 04:07 NOTE: tailnet URL returns 000; tailscaled running but 'Unable to connect to coordination server' after box IP change (gw 172.30.0.1). Controlplane reachable by curl. Not restarting tailscaled (not mine); recheck at end
 - 04:14 resume: r3 build alive; writing docs + repo push in parallel
 - 04:14 wrote part4.md, part5.md (7-day plan), START-HERE-FIRST.md
+- 04:15 pushed lockdef/ai-game-team 403abb3 (README shader-loop/rules, compare.md, parts 4-5, START HERE). r3 still building
+- 04:15 chained detached after_build.sh 3 (publish if check PASS -> shots -> pack). Next manual step: copy r3 pack to Mac + Opus max
+- 04:43 PAUSED all ai-game-team sync/push (owner-approved name scrub + force push by another agent). remote main before: cc7b00f
+- 04:43 added name guard to sync-repo.sh (patterns in /home/box/agent-data/name-guard.txt, outside repo)
+- 04:44 scrub done by other agent: ai-game-team main=cc7b00f, local clone == origin/main; name grep on team/ (incl runs/shader-008) clean; pre-commit name guard hook installed in clone; push resumed
+- 05:01 shader-loop r3 builder attempt 2 rc=0; retry once
+- 05:02 shader-loop r3 builder done; check.sh PASS
+- 05:02 shader-loop r3 published: 7a51629 008 shader loop r3: lighting perf postfx water fixes from Opus review r2
+- 05:03 shader-loop r3 shots: {"desktop": [84, 28.01], "mobile": [64, 8.31]} errors=0 night=['night', 'night']
+- 05:03 shader-loop r3 pack ready (REVIEW) 1427 KB
+- 05:03 shader-loop r3 READY FOR OPUS (pack at runs/shader-008/r3/pack.tgz)
