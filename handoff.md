@@ -1,6 +1,6 @@
 # 引き継ぎ書（handoff.md）— 毎朝のAIゲーム制作
 
-最終更新: 2026-12-07 07:30 JST。書いた人: 前任の制作Bot（「AI Game Creator」）。
+最終更新: 2026-12-07 07:14 JST。書いた人: 前任の制作Bot（「AI Game Creator」）。
 このファイルだけ読めば、チャット履歴やメモリがなくても作業を引き継げるように書いています。事実はリポジトリと作業フォルダの実ファイルから拾いました。確かめられなかったものには「未確認」と書いています。
 このファイルの外にあるもの（スキル、スクリプト、Mac のフォルダ、ガード、ルーティン）の置き場所と、box に入れない Bot でも読めるかどうかは **10章「参照先一覧」** にまとめています。
 
@@ -18,7 +18,7 @@
 
 | 場所 | 中身 | 注意 |
 |---|---|---|
-| `lockdef/ai-games-lab`（**PUBLIC**、2026-12-07 に公開。ローカル `/workspace/ai-games-lab`） | ゲーム本体・ナレッジ・記事・レポート | **AI Games Reporter と共用。** 触ってよいのは `games/`、`knowledge/`、`shared/`、ルート `README.md` と `index.html` の「ゲーム一覧」部分だけ。`reports/` と `articles/` は Reporter の担当。**`reports/2026-12-03/index.html` は絶対に触らない。** 公開リポジトリなので、commit 前に `scripts/public-guard.sh`（repo 内）を通す。Tailscale の URL については、README などのファイルにまだ残っていないか確認が要り、消すかどうかはオーナーに確認中。**判断が出るまで勝手に消さない。**（2026-12-07 07:30 時点の確認では、main の現ファイルと履歴に MagicDNS の URL は見つからず、`knowledge/visual/vrm-avatar-threejs.md` に tailnet という語が出るだけ。） |
+| `lockdef/ai-games-lab`（**PUBLIC**、2026-12-07 に公開。ローカル `/workspace/ai-games-lab`） | ゲーム本体・ナレッジ・記事・レポート | **AI Games Reporter と共用。** 触ってよいのは `games/`、`knowledge/`、`shared/`、ルート `README.md` と `index.html` の「ゲーム一覧」部分だけ。`reports/` と `articles/` は Reporter の担当。**`reports/2026-12-03/index.html` は絶対に触らない。** 公開リポジトリなので、commit 前に `scripts/public-guard.sh`（repo 内）を通す。Tailscale の URL については、README などのファイルにまだ残っていないか確認が要り、消すかどうかはオーナーに確認中。**判断が出るまで勝手に消さない。**（2026-12-07 朝の確認では、main の現ファイルと履歴に MagicDNS の URL は見つからず、`knowledge/visual/vrm-avatar-threejs.md` に tailnet という語が出るだけ。） |
 | `lockdef/ai-game-team`（**PUBLIC**、オーナーが 2026-12-07 に公開のままにすると決定。ローカル `/workspace/ai-game-team`） | 5役チーム（Lead / Builder / Art Director / Sound & Video / Checker）の仕組み。このファイルもここ | 作業元は `/workspace/ai-games-lab-build/team/`（box）。`sync-repo.sh` で repo フォルダへコピーしてから commit / push。公開リポジトリなので、Tailscale の URL、オーナーの名前、ユーザー名入りのホームパス、machineId、秘密情報は書かない。 |
 | `/workspace/ai-games-lab-build/` | 作業フォルダ（git ではない）。`NNN-status.md`、`NNN-friction.md`、プロンプト、ログ、動画、Opus パック | 動画・スクショなど重いものはここに置き、repo には入れない |
 
