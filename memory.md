@@ -14,3 +14,4 @@
 - Tailscale was restarted 2026-12-06 06:20 JST; box cannot curl its own tailnet name (userspace mode) - that is not an outage.
 - THIS repo (lockdef/ai-game-team) is PUBLIC: never write the Tailscale URL, hostname, tailnet name or any MagicDNS host into it (owner 2026-12-07). Use TAILNET_URL from team/local.env.
 - Art Director REVIEW must list MISSING inputs first; Lead fixes the pack before re-review (rule 6, 2026-12-06).
+- Banned wording (owner 2026-12-07): never write しゃない○○ compounds (社＋内 + noun, e.g. 〜メモ/〜向け) in games, reports, docs or commits; drop it or use チーム内/非公開. Guard list: /home/box/agent-data/wording-guard.txt (sync + pre-commit refuse it).

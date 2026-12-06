@@ -112,6 +112,7 @@
 10. **PC-5070Ti は使わない。** オーナーのマシンでゲームを勝手に開かない。
 11. **GPU 機は Mac（MacBook Pro）。作業は `~/ai-games-lab-work` の中だけ。** machineId は `team/team.json` の `mac_machine_id`。Mac の Shell 呼び出しは毎回承認が要るので、まとめて1回にする。
 12. **オーナーは iPhone で読む。返事は短く、自然な日本語で。**
+13. **「しゃない○○」（社＋内＋名詞）という言い方は使わない。** ゲーム・README・レポート・コミットメッセージのどこでも。「社＋内」を外すか、チーム内・非公開に言い換える。禁止語リストは `/home/box/agent-data/wording-guard.txt`（sync-repo.sh と pre-commit / commit-msg フックが弾く）。
 
 承認が要るもの（`team/parts/part2.md` の ASK ME FIRST）: 新しいインストール、公開リリースや新規・公開リポジトリ、オーナー以外へのメッセージ、build フォルダ外のファイル削除、有料サービスや Devin 有料モデル、ルーティンの作成・変更、週次改善案の反映。
 

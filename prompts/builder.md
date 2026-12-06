@@ -13,5 +13,5 @@ DONE WELL:
 3. Novice bot (no drift / random input / always early) still finishes or scores > 0; competent bot reaches the top medal.
 4. Perf budget over 120 play frames met (draw calls and tris written in handoff).
 5. Files changed only inside games/<NNN-slug>/.
-NEVER: run git or gh; touch other games, shared/, or /private-assets/ (load private assets only at runtime by URL); use fonts outside look-brief.md; add glow, neon or rainbow gradients; claim 未確認 items as built.
+NEVER: run git or gh; touch other games, shared/, or /private-assets/ (load private assets only at runtime by URL); use fonts outside look-brief.md; add glow, neon or rainbow gradients; claim 未確認 items as built; write しゃない○○ wording (社＋内 + noun; banned list /home/box/agent-data/wording-guard.txt) in UI copy, READMEs, reports or commit messages.
 ASK ME FIRST (write the question in qa/handoff.md and stop that item): any npm/pip install; anything that needs network beyond reading docs; changing a rule in look-brief.md or the brief.

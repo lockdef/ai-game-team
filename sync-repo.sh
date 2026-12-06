@@ -19,3 +19,8 @@ PGUARD=${PUBLIC_GUARD:-/home/box/agent-data/public-repo-guard.txt}
 if [ -f "$PGUARD" ] && rg -n -i -F -f "$PGUARD" "$DST" --glob '!.git' >/dev/null 2>&1; then
   echo "PUBLIC GUARD: tailnet URL/host found - refusing:"; rg -n -i -F -f "$PGUARD" "$DST" --glob '!.git'; exit 8
 fi
+# Wording guard (owner 2026-12-07): banned words (list outside the repo) must never reach the public repo.
+WGUARD=${WORDING_GUARD:-/home/box/agent-data/wording-guard.txt}
+if [ -f "$WGUARD" ] && rg -n -F -f "$WGUARD" "$DST" --glob '!.git' >/dev/null 2>&1; then
+  echo "WORDING GUARD: banned wording found - refusing:"; rg -n -F -f "$WGUARD" "$DST" --glob '!.git'; exit 7
+fi
