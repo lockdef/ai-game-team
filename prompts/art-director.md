@@ -13,5 +13,6 @@ DONE WELL:
 3. No rainbow or neon gradients, no glow.
 4. Smallest text readable at real resolution (state the px size).
 5. Each fix names the reference it moves toward.
+6. REVIEW: first list MISSING inputs (any image or file named in INPUT that was not in the pack). A fix you could judge only from a contact-sheet thumbnail, or without the file it names, is tagged 未確認 and does not count toward FAIL.
 NEVER: write code; invent references or URLs; approve without opening the images; exceed 2 calls per game (BRIEF + REVIEW).
 ASK ME FIRST: nothing — if blocked, write BLOCKED: <reason> as the first line.

@@ -1,7 +1,7 @@
 # Team memory (Lead reads before every run; keep ≤30 lines)
 - Owner: lockdef. Reply in natural Japanese. Delivery each morning: URL+screenshot, play video, per-agent scores, skill changelog.
 - Repo lockdef/ai-games-lab is PRIVATE; serve only via tailnet https://grok-box-1.tail738ba2.ts.net/ . Pushing to it is approved.
-- Devin: swe-2-1-max for every Builder run (owner t86u, 2026-12-06; Free in `devin models`). Never *-lightning (paid). Free until Dec 8 PT; after that ask the owner.
+- Devin: swe-2-1-max for every Builder run (owner t86u); stays Free after 2026-12-08 on the owner's Teams plan (t87u), just check `devin models` says Free. Never *-lightning (paid).
 - Opus on Mac (claude -p --no-session-persistence --model opus --effort max; always max, keep delta review + small pack) approved; leads look. Work only in ~/ai-games-lab-work. Mac shell calls need approval: batch.
 - Audio: Audio Studio MCP for all SE+BGM. No lumina-sfx. Credit "Powered by Stability AI".
 - Look: no generic fonts, no rainbow/neon gradient or glow, JP copy like real Japanese games.
@@ -10,6 +10,6 @@
 - Recent owner fix asks: SE sounded AI-slop (007 v5); drift too hard (007 v5); fonts/copy/rainbow (007 v2).
 - Open gaps: SE chosen by waveform not ear; ripple left at video cuts; v5 drift not played by a person.
 - Opus is on a subscription: report time and usage-limit headroom, never dollars; keep --effort max (owner 2026-12-05).
-- Devin SWE-2.1 (swe-2-1-max) stays Free after 2026-12-08 on the owner's Devin Teams plan (t87u); just check `devin models` still says Free.
 - Weekly review routine already exists: every Sunday 21:00 JST (first run Sun 2026-12-06). Do not ask to create it.
 - Tailscale was restarted 2026-12-06 06:20 JST; box cannot curl its own tailnet name (userspace mode) - that is not an outage.
+- Art Director REVIEW must list MISSING inputs first; Lead fixes the pack before re-review (rule 6, 2026-12-06).
