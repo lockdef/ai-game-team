@@ -1,5 +1,5 @@
 # 朝の報告（下書き） 008-aizuri-angler  run 1205-2212-008-v3
-- 遊ぶ: <TAILNET_URL>/games/008-aizuri-angler/
+- 遊ぶ: オーナーのTailscale内URL（非公開。ローカルの設定を参照） /games/008-aizuri-angler/
 - スクショ: /workspace/ai-games-lab-build/team/runs/1205-2212-008-v3/art/contact.jpg
 - 動画: /workspace/ai-games-lab-build/team/runs/1205-2212-008-v3/video-r1/play.mp4
 - 採点: Builder 6/6 / ArtDirector 3/3 / SoundVideo 5/5 / Lead 4/4（判定 PASS、差し戻し 1 回）

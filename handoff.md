@@ -22,10 +22,11 @@
 | `/workspace/ai-games-lab-build/` | 作業フォルダ（git ではない）。`NNN-status.md`、`NNN-friction.md`、プロンプト、ログ、動画、Opus パック | 動画・スクショなど重いものはここに置き、repo には入れない |
 
 **配信:** Tailscale のみ（Funnel オフ）。`tailscale serve --bg /workspace/ai-games-lab` でリポジトリ直下を配信しています。
-- 入口: <TAILNET_URL>/
+- 入口: オーナーのTailscale内URL（非公開。ローカルの設定を参照）。実際の URL は `team/local.env` の `TAILNET_URL`（gitignore 済み、repo には無い）か `tailscale serve status` で確認。
 - 各ゲーム: `<TAILNET_URL>/games/<NNN-slug>/`
 - box 自身からは自分の tailnet 名を curl できません（userspace モード）。これは障害ではありません。確認はオーナーの端末（Mac の Shell で `curl -sI`）か iPhone で行います。
-- ホスト名は過去に `grok-box` → `<TAILNET_URL>` に変わりました。毎回 URL を確かめてください。
+- ホスト名は過去に変わったことがあります。毎回 `tailscale serve status` で URL を確かめてください。
+- **この repo（lockdef/ai-game-team）は PUBLIC。Tailscale の URL・ホスト名・tailnet 名は絶対に書かない**（オーナー指示 2026-12-07）。`sync-repo.sh` が tailnet の URL（MagicDNS 名）を伏せ字にし、残っていればコピーを止めます。
 
 ### 既存のゲーム（`games/`）
 

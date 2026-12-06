@@ -10,7 +10,15 @@ import json, os, sys, time, subprocess, hashlib, re, shutil, threading, datetime
 from concurrent.futures import ThreadPoolExecutor
 TEAM = os.path.dirname(os.path.abspath(__file__)); REPO = '/workspace/ai-games-lab'; WF = '/home/box/agent-data/workflows'
 PY = ['uv', 'run', '-q', '--no-project', '--with', 'numpy', '--with', 'soundfile', '--with', 'pyloudnorm', '--with', 'scipy', 'python']
-TAILNET = '<TAILNET_URL>'
+def _tailnet():
+    # The tailnet URL is private (this repo is PUBLIC): env TAILNET_URL, else gitignored team/local.env.
+    v = os.environ.get('TAILNET_URL')
+    lf = os.path.join(TEAM, 'local.env')
+    if not v and os.path.exists(lf):
+        for ln in open(lf):
+            if ln.strip().startswith('TAILNET_URL='): v = ln.split('=', 1)[1].strip().strip('"\'')
+    return (v or 'http://TAILNET_URL-not-set').rstrip('/')
+TAILNET = _tailnet()
 CFG = json.load(open(os.path.join(TEAM, 'team.json')))
 def now(): return datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
 def sh(cmd, cwd=None, timeout=None, log=None):

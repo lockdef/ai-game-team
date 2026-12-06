@@ -1,7 +1,7 @@
 # START HERE FIRST
 
 008 を iPhone で1回遊んで、3問に一言で答えてください。
-<TAILNET_URL>/games/008-aizuri-angler/
+オーナーのTailscale内URL（非公開。ローカルの設定を参照） の /games/008-aizuri-angler/
 1. 夕方から夜になるとき、水面と空の変わり方はきれいに見えますか。
 2. 本アタリの音は、ほかの音よりはっきり聞こえますか。
 3. 魚が掛かったときのカメラの揺れは分かりますか。
