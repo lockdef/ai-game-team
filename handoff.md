@@ -46,7 +46,7 @@
 `lumina-sfx` は今は禁止（音は Mac の Audio Studio MCP）。004〜006 の音ファイルは commit `3ce71f1` で削除済みで、今は音が鳴りません。音の作り直しは頼まれていません。
 
 ### 2026-12-07 にあったこと（履歴の書き換え）
-- **ai-game-team:** Tailscale の URL を過去の履歴からも消し、force-push した（古いコミットのハッシュはすべて変わった。例: Art Director ルール6 は `fd29c94` → `86e8df1`）。以後 URL は `team/local.env` の `TAILNET_URL`（gitignore 済み、box のみ）から読む。
+- **ai-game-team:** Tailscale の URL を過去の履歴からも消し、force-push した（古いコミットのハッシュはすべて変わった）。さらに同日、オーナーの承認を受けて Mac の machineId も全コミットから `<MAC_MACHINE_ID>` に置き換え、もう一度 force-push した（全10コミットのハッシュが変わった。例: Art Director ルール6 は `7598222`）。書き換え前の mirror バックアップは box の `/workspace/backups-ai-game-team/` にある（box のみ）。以後 URL は `team/local.env` の `TAILNET_URL`（gitignore 済み、box のみ）から読む。
 - **ai-games-lab:** 禁止語（4章ルール13）を履歴からも消し、force-push した。新しい main は **`4e193af`**。古いハッシュ（例: 009 の `79f4c0d`）は main にはもう無い。
 - **`/workspace/ai-games-lab-rewrite` は書き換え作業用の古いクローン。ここから絶対に push しない。** 作業は `/workspace/ai-games-lab` だけで行う。
 - **ガードとフック:** box の `/home/box/agent-data/` に `name-guard.txt`（名前とホームパス）、`public-repo-guard.txt`（tailnet の URL とホスト名）、`wording-guard.txt`（禁止語）を置いた（repo の外に置くので、ガード自体に禁止語が入らない）。ai-game-team は `pre-commit`（3つ全部）と `commit-msg`（禁止語）、ai-games-lab は `pre-commit` と `commit-msg`（禁止語）のフックを `.git/hooks/` に持つ（フックは clone しても付いてこない。box 以外で作業するなら自分で入れ直す）。`sync-repo.sh` も3つを確認して、見つかれば止まる。
@@ -170,7 +170,7 @@
 - 適用した桜井原則（README「桜井政博の原則」節）: リスクと報酬（ギリギリ巻き、連続ボーナス）、HUD の「あと N」、短いヒットストップ、ためて離す緊張と解放、出来事に合わせた揺れ、端でのヒヤッ！停止、R / Enter で即リトライ。
 
 ### チーム AI（`team/`）
-- 5役（Lead / Builder / Art Director / Sound & Video / Checker）のプロンプトは `team/prompts/`。変更履歴は `prompts/CHANGELOG.md`（Art Director ルール6、オーナー承認。書き換え後のハッシュ `86e8df1`）。2026-12-07 に禁止語ルールを memory と lead / builder プロンプトに追加（`84cc3d7`）。
+- 5役（Lead / Builder / Art Director / Sound & Video / Checker）のプロンプトは `team/prompts/`。変更履歴は `prompts/CHANGELOG.md`（Art Director ルール6、オーナー承認。書き換え後のハッシュ `7598222`）。2026-12-07 に禁止語ルールを memory と lead / builder プロンプトに追加（`0bed5d0`）。
 - `run.sh start|resume|approve|status`（`orchestrator.py`）。戻り値 0=完了、10=Mac/Opus 待ち、20=承認待ち。008 v1〜v3 で試運転済み（`team/runs/`）。
 - シェーダー自己ループ `team/shader-loop/loop.py`（008 で r4 停止。水面7・ベンチ比7、他は8）。結果と3案は `team/compare.md`。
 - KPI: Lead は、オーナーの直し依頼1件ごとに `kpi.jsonl` に1行 `{date, game, quote, agent, fixed?}` を書く決まり。**現在 `kpi.jsonl` は空（0行）。**
