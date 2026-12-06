@@ -1,0 +1,1 @@
+MODE REVIEW: compare before/ vs after/ shot by shot. "## DELTA": for each routed fix (routed-fixes.md), DONE / PARTIAL / NOT DONE with the shot that shows it, and any regression. Then score after/ and list what still must be fixed (same key if same problem).

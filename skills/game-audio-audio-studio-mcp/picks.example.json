@@ -1,0 +1,7 @@
+{
+ "splash":    {"src": "f8_splash_v2", "start": 0.0,  "end": 0.6,  "xfade_ms": 0,   "norm": ["peak", -1]},
+ "snap":      {"src": "f8_snap_v3",   "start": 0.72, "end": 1.2,  "xfade_ms": 0,   "norm": ["peak", -1]},
+ "reel":      {"src": "f8_reel_v2",   "start": 0.1,  "end": 5.0,  "xfade_ms": 250, "norm": ["peak", -3]},
+ "sea":       {"src": "f8_sea_v3",    "start": 0.3,  "end": 13.5, "xfade_ms": 600, "norm": ["peak", -3], "stereo": true},
+ "bgm":       {"src": "f8_bgm_v1",    "start": 0.0,  "end": 53.333, "xfade_ms": 150, "norm": ["lufs", -16], "stereo": true}
+}

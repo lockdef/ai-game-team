@@ -1,0 +1,12 @@
+READ-ONLY art-direction review. Do NOT modify, create or delete any files. Do not run git. Only read files and reply with text.
+
+Game: <abs path to game dir> — <one line: genre + named art style + the human-written method file it follows>.
+Palette (strict): <name #hex, ...>. Fonts: <logo / numbers / JP heading / JP body>.
+Look at these with your image-reading ability: <contact sheet of states, desktop>, <contact sheet, mobile 390x844>,
+<reference contact sheet of real games / real artworks in this style>, plus full-size <play.jpg> and <title.jpg>.
+Skim <main render files>. Read <knowledge/visual/<method>.md>.
+
+Compare against what the real references actually do (composition, foreground framing, density, line, texture, HUD, typography,
+Japanese copy as real Japanese games write it). Reply with at most 15 concrete, prioritised fixes, each:
+what is wrong in which screenshot -> exact change in code terms (file/function, numbers, colours).
+Focus on why it still reads as "CG / AI" instead of <style>. Keep the palette and the perf budget (<N draw calls). Be specific and brief.

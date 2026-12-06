@@ -1,0 +1,55 @@
+[
+ {
+  "key": "splash",
+  "tool": "generate_audio",
+  "args": {
+   "audio_type": "sfx",
+   "duration_seconds": 2,
+   "variations": 3,
+   "sound_source": "small red-and-white wooden fishing float with a sinker landing on calm sea water from a cast",
+   "sound_action": "single light plop entry, small droplets fall back, quick decay",
+   "sound_material": "thin water splash, tiny bubbles, natural",
+   "sound_space": "open bay at dusk, close mic, dry, slight distance",
+   "title": "f8_splash",
+   "prompt": ""
+  }
+ },
+ {
+  "key": "reel",
+  "tool": "generate_audio",
+  "args": {
+   "audio_type": "sfx",
+   "duration_seconds": 6,
+   "variations": 3,
+   "sound_source": "small spinning fishing reel being cranked steadily to retrieve line",
+   "sound_action": "continuous even ratcheting clicks of the handle turning, constant speed",
+   "sound_material": "metal gears and plastic reel body, fine regular clicking",
+   "sound_space": "close mic, outdoors, dry, no water",
+   "title": "f8_reel",
+   "prompt": ""
+  }
+ },
+ {
+  "key": "catch",
+  "tool": "generate_audio",
+  "args": {
+   "audio_type": "instrument",
+   "duration_seconds": 3,
+   "variations": 3,
+   "prompt": "short bright koto phrase of three plucked notes rising, pentatonic Japanese scale, traditional, dry studio recording, solo koto",
+   "title": "f8_catch"
+  }
+ },
+ {
+  "key": "bgm",
+  "tool": "generate_audio",
+  "args": {
+   "audio_type": "music",
+   "duration_seconds": 60,
+   "variations": 3,
+   "prompt": "Calm traditional Japanese instrumental for an evening fishing game: solo shakuhachi melody over soft plucked koto ostinato and quiet shamisen accents, sparse, unhurried, peaceful sea at dusk, acoustic, no synth, no drums",
+   "bpm": 72,
+   "title": "f8_bgm"
+  }
+ }
+]

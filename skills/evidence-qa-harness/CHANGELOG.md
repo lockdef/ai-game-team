@@ -1,0 +1,1 @@
+- 2026-12-05 drafts: initial version from 007 v1–v5 and 008 builds (no retro yet)

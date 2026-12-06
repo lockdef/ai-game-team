@@ -25,7 +25,11 @@
 - `orchestrator.py`: グラフの本体です。途中で止まっても再開できます。
 - `checker.py`: 採点係です。`checker-r<N>.json` を書きます。
 - `prompts/`: 5つの役のプロンプトです。
-- `skills-draft/`: 同じ役をスキルとして書いたものです。
+- `skills/`: ゲーム制作のスキル10本（SKILL.md＋補助スクリプト＋テンプレ）の写しです。編集する正本は box の `/home/box/agent-data/workflows/<name>/` で、`sync-repo.sh` がコピーし直します。`skills/drafts/` は5つの役をスキルとして書いた下書きです。
+- `tools/opus-look-review/`: Opus 見た目レビューのパック作成とプロンプト、Mac 側の `review.sh` の写し。
+- `routines/`: 毎朝の制作と週次レビューのルーティン指示の写し。
+- `examples/`: 009 のステータスログ・friction ログ・動画スクリプトの実例。
+- `handoff.md`: 別の Bot に引き継ぐための説明書。まずここを読んでください。
 - `tools/`: 録画（カットの継ぎ目を測るプローブつき）、音のQA、ループ継ぎ目のクロスフェードです。
 - `shader-loop/`: シェーダーの自己ループです（`loop.py shots|pack|ingest|build <round>`）。Opus（max）が前後のスクショを8軸で採点し、全軸8以上・5ラウンド・行き詰まりのどれかで止まります。
 - `tools/shader_shots.mjs`: 同じシード・同じカメラで、夕方・夜・ファイト・スマホを撮ります。性能の数字も取ります。

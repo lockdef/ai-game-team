@@ -1,6 +1,6 @@
 # Team memory (Lead reads before every run; keep ≤30 lines)
 - Owner: lockdef. Reply in natural Japanese. Delivery each morning: URL+screenshot, play video, per-agent scores, skill changelog.
-- Repo lockdef/ai-games-lab is PRIVATE; serve only via the owner tailnet (URL in gitignored team/local.env as TAILNET_URL). Pushing to it is approved.
+- Repo lockdef/ai-games-lab is PUBLIC (since 2026-12-07; run scripts/public-guard.sh before commits); games are served only via the owner tailnet (URL in gitignored team/local.env as TAILNET_URL). Pushing to it is approved.
 - Devin: swe-2-1-max for every Builder run (owner t86u); stays Free after 2026-12-08 on the owner's Teams plan (t87u), just check `devin models` says Free. Never *-lightning (paid).
 - Opus on Mac (claude -p --no-session-persistence --model opus --effort max; always max, keep delta review + small pack) approved; leads look. Work only in ~/ai-games-lab-work. Mac shell calls need approval: batch.
 - Audio: Audio Studio MCP for all SE+BGM. No lumina-sfx. Credit "Powered by Stability AI".
